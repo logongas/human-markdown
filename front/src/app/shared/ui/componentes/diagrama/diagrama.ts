@@ -121,6 +121,21 @@ export class Diagrama {
   protected readonly medido = signal(false);
   protected readonly zoom = signal(1);
   protected readonly arrastrando = signal<string | null>(null);
+  private readonly clavesNodos = computed(() =>
+    this.nodos()
+      .map((n) => n.id)
+      .join('\n'),
+  );
+  /** Margen izquierdo (px del lienzo) que fija el escenario mientras hay cajas arrastradas; `null` es centrado. */
+  private readonly anclaje = linkedSignal<string, number | null>({
+    source: this.clavesNodos,
+    // otro conjunto de ids es otro diagrama: se suelta el anclaje (la misma clave no lo reinicia)
+    computation: () => null,
+  });
+  /** Margen izquierdo del escenario: el anclaje si hay posiciones personalizadas, y `null` (centrado) si no. */
+  protected readonly margenIzquierdo = computed(() =>
+    this.calculo().custom ? this.anclaje() : null,
+  );
   protected readonly seleccionado = signal<string | null>(null);
 
   /** Las posiciones vigentes: las de la entrada, hasta que el usuario arrastra una caja. */
@@ -291,6 +306,15 @@ export class Diagrama {
     const ventana = this.document.defaultView;
     if (!ventana) return;
     const zoom = this.zoom();
+    const escenario = nodo.parentElement;
+    if (escenario && (this.anclaje() === null || !this.calculo().custom)) {
+      const desfase =
+        escenario.getBoundingClientRect().left -
+        contenedor.getBoundingClientRect().left -
+        contenedor.clientLeft +
+        contenedor.scrollLeft;
+      this.anclaje.set(Math.max(0, desfase) / zoom);
+    }
     const sx = ev.clientX;
     const sy = ev.clientY;
     const scrollX0 = contenedor.scrollLeft;

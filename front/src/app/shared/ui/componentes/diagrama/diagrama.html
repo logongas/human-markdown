@@ -19,6 +19,7 @@
     [class.c-diagrama__stage--sin-medir]="!medido()"
     [style.width.px]="calculo().ancho"
     [style.height.px]="calculo().alto"
+    [style.margin-left.px]="margenIzquierdo()"
     [style.zoom]="zoom()"
   >
     <svg class="c-diagrama__aristas" [attr.width]="calculo().ancho" [attr.height]="calculo().alto">

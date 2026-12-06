@@ -697,4 +697,201 @@ describe('Diagrama', () => {
       expect(quitados).toEqual(expect.arrayContaining(['pointermove', 'pointerup', 'pointercancel']));
     });
   });
+
+  describe('anclaje del escenario', () => {
+    const puntero = (tipo: string, x = 10, y = 10, button = 0) =>
+      new MouseEvent(tipo, { clientX: x, clientY: y, button, bubbles: true, cancelable: true });
+    const escenario = (f: ComponentFixture<unknown>) => raiz(f).querySelector<HTMLElement>('.c-diagrama__stage')!;
+    const margen = (f: ComponentFixture<unknown>) => escenario(f).style.marginLeft;
+    const personalizadas = { a: { x: 500, y: 300 } };
+
+    /** El escenario queda 100 px a la derecha del contenedor (como lo centra el CSS); el resto mide 0. */
+    function simularDesfase(escenarioLeft = 100): void {
+      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+        const left = this.classList.contains('c-diagrama__stage') ? escenarioLeft : 0;
+        return { left, right: left, top: 0, bottom: 0, width: 0, height: 0, x: left, y: 0, toJSON: () => ({}) };
+      });
+    }
+
+    /** Pulsa (sin mover) y suelta, para no dejar listeners en la ventana. */
+    async function pulsar(f: ComponentFixture<unknown>, id: string) {
+      caja(f, id).dispatchEvent(puntero('pointerdown'));
+      window.dispatchEvent(puntero('pointerup'));
+      await f.whenStable();
+    }
+
+    it('sin posiciones personalizadas no hay margin-left, ni siquiera tras pulsar una caja', async () => {
+      simularMedidas();
+      simularDesfase();
+      const fixture = await montar((a) => a.draggable.set(true));
+      expect(margen(fixture)).toBe('');
+      await pulsar(fixture, 'a');
+      expect(margen(fixture)).toBe('');
+    });
+
+    it('con posiciones personalizadas pero sin pulsar ninguna caja todavía sigue centrado', async () => {
+      simularMedidas();
+      simularDesfase();
+      const fixture = await montar((a) => {
+        a.draggable.set(true);
+        a.guardadas.set(personalizadas);
+      });
+      expect(fixture.componentInstance.diagrama().personalizado()).toBe(true);
+      expect(margen(fixture)).toBe('');
+    });
+
+    it('con posiciones personalizadas, al pulsar una caja fija el margen al desfase medido', async () => {
+      simularMedidas();
+      simularDesfase(100);
+      const fixture = await montar((a) => {
+        a.draggable.set(true);
+        a.guardadas.set(personalizadas);
+      });
+      await pulsar(fixture, 'b');
+      expect(margen(fixture)).toBe('100px');
+    });
+
+    it('el desfase negativo (escenario a la izquierda del contenedor) se queda en 0', async () => {
+      simularMedidas();
+      simularDesfase(-40);
+      const fixture = await montar((a) => {
+        a.draggable.set(true);
+        a.guardadas.set(personalizadas);
+      });
+      await pulsar(fixture, 'a');
+      expect(margen(fixture)).toBe('0px');
+    });
+
+    it('el margen se divide por el zoom (el margen va en px del lienzo, que escala el zoom)', async () => {
+      simularMedidas();
+      // ancho 350 > 200 - 24 → zoom mínimo 0,6
+      vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(200);
+      simularDesfase(120);
+      const fixture = await montar((a) => {
+        a.draggable.set(true);
+        a.guardadas.set(personalizadas);
+      });
+      expect(escenario(fixture).style.getPropertyValue('zoom')).toBe('0.6');
+      await pulsar(fixture, 'a');
+      expect(parseFloat(margen(fixture))).toBeCloseTo(120 / 0.6, 3);
+    });
+
+    it('arrastrar una caja de verdad también fija el margen (y lo conserva al soltar)', async () => {
+      simularMedidas();
+      simularDesfase(100);
+      const fixture = await montar((a) => a.draggable.set(true));
+      caja(fixture, 'a').dispatchEvent(puntero('pointerdown', 10, 10));
+      window.dispatchEvent(puntero('pointermove', 60, 60));
+      window.dispatchEvent(puntero('pointerup', 60, 60));
+      await fixture.whenStable();
+      expect(fixture.componentInstance.diagrama().personalizado()).toBe(true);
+      expect(margen(fixture)).toBe('100px');
+    });
+
+    it('al cambiar a otro conjunto de ids con posiciones guardadas vuelve a centrarse', async () => {
+      simularMedidas();
+      simularDesfase();
+      const fixture = await montar((a) => {
+        a.draggable.set(true);
+        a.guardadas.set(personalizadas);
+      });
+      await pulsar(fixture, 'a');
+      expect(margen(fixture)).toBe('100px');
+
+      fixture.componentInstance.nodos.set([{ id: 'c' }, { id: 'd' }]);
+      fixture.componentInstance.aristas.set([{ from: 'c', to: 'd' }]);
+      fixture.componentInstance.guardadas.set({ c: { x: 400, y: 200 } });
+      await fixture.whenStable();
+      expect(fixture.componentInstance.diagrama().personalizado()).toBe(true);
+      expect(margen(fixture)).toBe('');
+    });
+
+    it('cambiar solo las posiciones guardadas no reinicia el margen', async () => {
+      simularMedidas();
+      simularDesfase();
+      const fixture = await montar((a) => {
+        a.draggable.set(true);
+        a.guardadas.set(personalizadas);
+      });
+      await pulsar(fixture, 'a');
+      fixture.componentInstance.guardadas.set({ a: { x: 600, y: 350 }, b: { x: 700, y: 50 } });
+      await fixture.whenStable();
+      expect(fixture.componentInstance.diagrama().personalizado()).toBe(true);
+      expect(margen(fixture)).toBe('100px');
+    });
+
+    it('un array de nodos nuevo con los mismos ids no reinicia el margen', async () => {
+      simularMedidas();
+      simularDesfase();
+      const fixture = await montar((a) => {
+        a.draggable.set(true);
+        a.guardadas.set(personalizadas);
+      });
+      await pulsar(fixture, 'a');
+      fixture.componentInstance.nodos.set([{ id: 'a' }, { id: 'b' }]);
+      await fixture.whenStable();
+      expect(margen(fixture)).toBe('100px');
+    });
+
+    it('tras cambiar de diagrama, otro pulsar vuelve a fijar el margen', async () => {
+      simularMedidas();
+      simularDesfase(100);
+      const fixture = await montar((a) => {
+        a.draggable.set(true);
+        a.guardadas.set(personalizadas);
+      });
+      await pulsar(fixture, 'a');
+      fixture.componentInstance.nodos.set([{ id: 'c' }, { id: 'd' }]);
+      fixture.componentInstance.aristas.set([{ from: 'c', to: 'd' }]);
+      fixture.componentInstance.guardadas.set({ c: { x: 400, y: 200 } });
+      await fixture.whenStable();
+      expect(margen(fixture)).toBe('');
+
+      vi.restoreAllMocks();
+      simularMedidas();
+      simularDesfase(75);
+      await pulsar(fixture, 'd');
+      expect(margen(fixture)).toBe('75px');
+    });
+
+    it('la «Colocación automática» (sin posiciones) devuelve el centrado', async () => {
+      simularMedidas();
+      simularDesfase();
+      const fixture = await montar((a) => {
+        a.draggable.set(true);
+        a.guardadas.set(personalizadas);
+      });
+      await pulsar(fixture, 'a');
+      expect(margen(fixture)).toBe('100px');
+
+      fixture.componentInstance.guardadas.set({});
+      await fixture.whenStable();
+      expect(fixture.componentInstance.diagrama().personalizado()).toBe(false);
+      expect(margen(fixture)).toBe('');
+    });
+
+    it('tras arrastrar y restablecer la colocación automática, vuelve al centrado y al arrastrar otra vez se ancla de nuevo', async () => {
+      simularMedidas();
+      simularDesfase(100);
+      const fixture = await montar((a) => a.draggable.set(true));
+      caja(fixture, 'a').dispatchEvent(puntero('pointerdown', 10, 10));
+      window.dispatchEvent(puntero('pointermove', 60, 60));
+      window.dispatchEvent(puntero('pointerup', 60, 60));
+      await fixture.whenStable();
+      expect(margen(fixture)).toBe('100px');
+
+      fixture.componentInstance.guardadas.set({});
+      await fixture.whenStable();
+      expect(margen(fixture)).toBe('');
+
+      vi.restoreAllMocks();
+      simularMedidas();
+      simularDesfase(60);
+      caja(fixture, 'a').dispatchEvent(puntero('pointerdown', 10, 10));
+      window.dispatchEvent(puntero('pointermove', 60, 60));
+      window.dispatchEvent(puntero('pointerup', 60, 60));
+      await fixture.whenStable();
+      expect(margen(fixture)).toBe('60px');
+    });
+  });
 });
