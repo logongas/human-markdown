@@ -1,0 +1,10 @@
+<mlt-chip
+  class="c-ref"
+  [class]="'c-ref--' + tipo()"
+  [tono]="tono()"
+  [mono]="true"
+  [pulsable]="true"
+  [titulo]="nombreTipo()"
+  [attr.data-ref]="id()"
+  (click)="pulsar($event)"
+>{{ id() }}</mlt-chip>

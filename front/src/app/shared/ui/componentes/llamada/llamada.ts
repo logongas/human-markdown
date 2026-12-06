@@ -1,0 +1,28 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, input } from '@angular/core';
+
+import { Tono } from '../../tono';
+
+/** Bloque con borde de color y fondo suave, con un prefijo y comillas opcionales. */
+@Component({
+  selector: 'mlt-llamada',
+  imports: [NgTemplateOutlet],
+  templateUrl: './llamada.html',
+})
+export class Llamada {
+  readonly tono = input<Tono>('neutro');
+  /** Rodea el contenido de comillas «». */
+  readonly cita = input(false);
+  /** Texto que va delante, como «Si no:» o «p. ej.». */
+  readonly prefijo = input<string>();
+  readonly mono = input(false);
+  readonly discontinua = input(false);
+
+  protected readonly clases = computed(() => ({
+    'c-llamada': true,
+    [`c-llamada--${this.tono()}`]: true,
+    'c-llamada--cita': this.cita(),
+    'c-llamada--mono': this.mono(),
+    'c-llamada--discontinua': this.discontinua(),
+  }));
+}

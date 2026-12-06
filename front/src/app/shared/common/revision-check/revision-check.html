@@ -1,11 +1,5 @@
-<span class="c-revision-check">
-  <button type="button" class="c-revision-check__boton" [class.c-revision-check__boton--ok]="estado() === 'ok'" [class.c-revision-check__boton--cambio]="estado() === 'cambio'" [title]="titulo()" (click)="alternar($event)">
-    @switch (estado()) {
-      @case ('ok') { ✓ }
-      @case ('cambio') { ! }
-    }
-  </button>
+<mlt-check [estado]="estado()" [titulo]="titulo()" (alternado)="alternar($event)">
   @if (conHijos()) {
     <mlt-revision-progreso [claves]="clave()" />
   }
-</span>
+</mlt-check>

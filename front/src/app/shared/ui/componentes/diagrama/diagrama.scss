@@ -1,0 +1,76 @@
+// Solo estructura: posición, tamaño y cursor. Los colores, las opacidades del resaltado y la tipografía son del sistema de diseño.
+
+:host {
+  display: block;
+}
+
+.c-diagrama {
+  position: relative;
+  overflow: auto;
+}
+
+.c-diagrama__stage {
+  position: relative;
+  margin: 0 auto;
+}
+
+// hasta medir las cajas no se sabe dónde van
+.c-diagrama__stage--sin-medir {
+  visibility: hidden;
+}
+
+.c-diagrama__aristas {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+// sin esto las rutas se rellenarían y no se verían
+.c-diagrama__arista path {
+  fill: none;
+  stroke: currentColor;
+}
+
+.c-diagrama__flecha {
+  fill: currentColor;
+}
+
+.c-diagrama__caja {
+  position: absolute;
+  width: max-content;
+}
+
+.c-diagrama__caja--arrastrando {
+  z-index: 5;
+}
+
+.c-diagrama__etiqueta,
+.c-diagrama__multiplicidad {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.c-diagrama__etiqueta--lateral {
+  transform: translate(0, -50%);
+}
+
+// copia invisible para medir la etiqueta sin tocar el lienzo
+.c-diagrama__etiqueta--medida {
+  top: 0;
+  left: 0;
+  transform: none;
+  visibility: hidden;
+}
+
+.c-diagrama--arrastrable .c-diagrama__caja {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.c-diagrama--arrastrando .c-diagrama__caja--arrastrando {
+  cursor: grabbing;
+}

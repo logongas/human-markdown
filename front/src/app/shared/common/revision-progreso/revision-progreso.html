@@ -1,3 +1,1 @@
-<span class="c-revision-progreso" [class.c-revision-progreso--hecho]="hecho()" [title]="titulo()">
-  {{ progreso().hechos }}/{{ progreso().total }}
-</span>
+<mlt-contador [valor]="progreso().hechos + '/' + progreso().total" [tono]="hecho() ? 'exito' : 'neutro'" [titulo]="titulo()" />

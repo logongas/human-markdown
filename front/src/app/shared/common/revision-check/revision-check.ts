@@ -1,14 +1,15 @@
 import { Component, computed, inject, input } from '@angular/core';
 
 import { RevisionService } from '../../../core/revision/revision.service';
+import { Check } from '../../ui/componentes/check/check';
 import { RevisionProgreso } from '../revision-progreso/revision-progreso';
 
 /** Check de revisado de una pieza; si tiene piezas dentro, con su progreso al lado («7/9»). */
 @Component({
   selector: 'mlt-revision-check',
-  imports: [RevisionProgreso],
+  imports: [Check, RevisionProgreso],
   templateUrl: './revision-check.html',
-  host: { '[hidden]': '!existe()' },
+  host: { class: 'c-revision-check', '[hidden]': '!existe()' },
 })
 export class RevisionCheck {
   private readonly revision = inject(RevisionService);
@@ -34,7 +35,7 @@ export class RevisionCheck {
     }
   });
 
-  protected alternar(evento: Event) {
+  protected alternar(evento: MouseEvent) {
     evento.preventDefault();
     evento.stopPropagation();
     this.revision.toggle(this.clave());

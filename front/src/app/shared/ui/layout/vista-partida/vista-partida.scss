@@ -1,0 +1,37 @@
+// Layout: solo posición y tamaño de las áreas, nunca colores ni fuentes.
+// `:host` es el padre `l-vista-partida` (con encapsulación emulada la clase del host no casa con `.l-vista-partida`).
+:host {
+  // Tokens de diseño
+  --vista-partida-ancho-lista: 240px;
+  --vista-partida-gap: var(--mlt-sys-margin-4);
+  --vista-partida-sticky-top: var(--mlt-sys-margin-3);
+
+  // Propiedades
+  display: grid;
+  grid-template-columns: var(--vista-partida-ancho-lista) minmax(0, 1fr);
+  gap: var(--vista-partida-gap);
+  align-items: start;
+
+  .l-vista-partida__area-lista {
+    position: sticky;
+    top: var(--vista-partida-sticky-top);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .l-vista-partida__area-panel {
+    min-width: 0;
+  }
+}
+
+// Pantalla estrecha: una sola columna y la lista deja de ser sticky.
+// (Un @media no admite var(), por eso el 900px se repite aquí.)
+@media (max-width: 900px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+
+    .l-vista-partida__area-lista {
+      position: static;
+    }
+  }
+}

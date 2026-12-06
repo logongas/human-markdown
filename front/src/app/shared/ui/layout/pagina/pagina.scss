@@ -1,0 +1,29 @@
+// Solo posición y tamaño. El bloque es el host (`l-pagina`), por eso se escribe con :host.
+:host {
+  // Tokens de diseño
+  --pagina-padding: var(--mlt-sys-padding-6);
+  --pagina-gap-normal: var(--mlt-sys-margin-5);
+  --pagina-gap-estrecha: var(--mlt-sys-margin-3);
+  --pagina-ancho-maximo: 1100px;
+
+  // Estado privado
+  --pagina-privateState-gap: var(--pagina-gap-normal);
+  --pagina-privateState-ancho-maximo: none;
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: var(--pagina-padding);
+  gap: var(--pagina-privateState-gap);
+  max-width: var(--pagina-privateState-ancho-maximo);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+:host(.l-pagina--ancho-limitado) {
+  --pagina-privateState-ancho-maximo: var(--pagina-ancho-maximo);
+}
+
+:host(.l-pagina--separacion-estrecha) {
+  --pagina-privateState-gap: var(--pagina-gap-estrecha);
+}
