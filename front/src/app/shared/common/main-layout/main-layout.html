@@ -2,13 +2,17 @@
 <mat-sidenav-container class="c-main-layout">
   <mat-sidenav [mode]="modo()" [opened]="escritorio() || abierto()" (closedStart)="abierto.set(false)">
     <mlt-recurso [recurso]="spec.recurso">
-      <mlt-menu-lateral />
+      @if (spec.modelo()) {
+        <mlt-menu-lateral />
+      }
     </mlt-recurso>
   </mat-sidenav>
   <mat-sidenav-content>
     <main class="c-main-layout__pagina">
       <mlt-recurso [recurso]="spec.recurso">
-        <router-outlet />
+        @if (spec.modelo()) {
+          <router-outlet />
+        }
       </mlt-recurso>
     </main>
     <mlt-pie />
