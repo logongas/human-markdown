@@ -1,12 +1,14 @@
-import { signal } from '@angular/core';
+import { Signal, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
+import { Subject } from 'rxjs';
 
 import { SpecJson } from '../../../../api/spec/spec.model';
 import { RevisionService } from '../../../../core/revision/revision.service';
 import { Especificacion } from '../../../../core/spec/modelo';
 import { SpecService } from '../../../../core/spec/spec.service';
 import { PosicionesService } from '../../../../core/vista/posiciones.service';
+import { DialogoEntidadService } from '../../../entidad/dialogos/dialogo-entidad/dialogo-entidad-service';
 import { DiagramaEntidadPagina } from './diagrama-entidad-pagina';
 
 const json: SpecJson = {
@@ -50,9 +52,16 @@ describe('DiagramaEntidadPagina', () => {
   const personalizada = vi.fn<(clave: string) => boolean>(() => false);
   const posiciones = { posiciones: vi.fn<(clave: string) => null>(() => null), guardar: vi.fn(), personalizada, olvidar: vi.fn() };
   let navegar: ReturnType<typeof vi.spyOn>;
+  /** El diálogo falso: `afterClosed` es un `Subject` que el test emite para simular que la persona lo cierra. */
+  let cerrado: Subject<unknown>;
+  const cerrarDialogo = vi.fn();
+  const abrirDialogo = vi.fn();
 
   beforeEach(async () => {
     personalizada.mockReset().mockReturnValue(false);
+    cerrado = new Subject();
+    cerrarDialogo.mockReset();
+    abrirDialogo.mockReset().mockImplementation(() => ({ close: cerrarDialogo, afterClosed: () => cerrado.asObservable() }));
     await TestBed.configureTestingModule({
       imports: [DiagramaEntidadPagina],
       providers: [
@@ -60,6 +69,7 @@ describe('DiagramaEntidadPagina', () => {
         { provide: SpecService, useValue: { m, modelo: signal(m) } },
         { provide: PosicionesService, useValue: posiciones },
         { provide: RevisionService, useValue: revisionFalsa },
+        { provide: DialogoEntidadService, useValue: { open: abrirDialogo } },
       ],
     }).compileComponents();
     navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
@@ -224,6 +234,89 @@ describe('DiagramaEntidadPagina', () => {
       const fixture = await crear({ diagrama: 'Aparte' });
       (fixture.componentInstance as unknown as { abrirDetalle(n: string): void }).abrirDetalle('Banco');
       expect(navegar).toHaveBeenCalledWith(['/diagramas-entidades', 'Aparte'], { queryParams: { entidad: 'Banco' } });
+    });
+  });
+
+  describe('detalle en un diálogo', () => {
+    const señal = <T>(llamada: number, posicion: number) => abrirDialogo.mock.calls[llamada][posicion] as Signal<T>;
+
+    it('sin ?entidad= no abre ningún diálogo', async () => {
+      await crear({ diagrama: 'Núcleo' });
+      expect(abrirDialogo).not.toHaveBeenCalled();
+    });
+
+    it('con ?entidad= abre el diálogo «Entidad» con las señales de la entidad y del diagrama', async () => {
+      await crear({ diagrama: 'Núcleo', entidad: 'Cuenta' });
+      expect(abrirDialogo).toHaveBeenCalledTimes(1);
+      expect(abrirDialogo.mock.calls[0][0]).toEqual({ titulo: 'Entidad' });
+      expect(señal<{ nombre: string } | null>(0, 1)()?.nombre).toBe('Cuenta');
+      expect(señal<string | null>(0, 2)()).toBe('Núcleo');
+    });
+
+    it('con solo la entidad, el diagrama del diálogo es el activo (el primero que la tiene)', async () => {
+      await crear({ entidad: 'Banco' });
+      expect(señal<{ nombre: string } | null>(0, 1)()?.nombre).toBe('Banco');
+      expect(señal<string | null>(0, 2)()).toBe('Aparte');
+    });
+
+    it('una entidad que no existe en la spec no abre ningún diálogo ni lanza', async () => {
+      await crear({ diagrama: 'Núcleo', entidad: 'Fantasma' });
+      expect(abrirDialogo).not.toHaveBeenCalled();
+    });
+
+    it('pulsar una caja solo navega (el diálogo lo abre la URL, no el clic)', async () => {
+      const fixture = await crear({ diagrama: 'Núcleo' });
+      caja(fixture, 'Cuenta').click();
+      expect(navegar).toHaveBeenCalledTimes(1);
+      expect(abrirDialogo).not.toHaveBeenCalled();
+    });
+
+    it('al llegar la entidad a la URL con la página ya creada, abre el diálogo', async () => {
+      const fixture = await crear({ diagrama: 'Núcleo' });
+      fixture.componentRef.setInput('entidad', 'Cliente');
+      await fixture.whenStable();
+      expect(abrirDialogo).toHaveBeenCalledTimes(1);
+      expect(señal<{ nombre: string } | null>(0, 1)()?.nombre).toBe('Cliente');
+    });
+
+    it('cambiar la entidad de la URL no abre otro diálogo y la señal pasa a la nueva', async () => {
+      const fixture = await crear({ diagrama: 'Núcleo', entidad: 'Cuenta' });
+      fixture.componentRef.setInput('entidad', 'Cliente');
+      await fixture.whenStable();
+      expect(abrirDialogo).toHaveBeenCalledTimes(1);
+      expect(cerrarDialogo).not.toHaveBeenCalled();
+      expect(señal<{ nombre: string } | null>(0, 1)()?.nombre).toBe('Cliente');
+      expect(navegar).not.toHaveBeenCalled();
+    });
+
+    it('cuando la persona cierra el diálogo navega al diagrama sin parámetro y con replaceUrl', async () => {
+      await crear({ diagrama: 'Núcleo', entidad: 'Cuenta' });
+      cerrado.next(undefined);
+      expect(navegar).toHaveBeenCalledTimes(1);
+      expect(navegar).toHaveBeenCalledWith(['/diagramas-entidades', 'Núcleo'], { replaceUrl: true });
+    });
+
+    it('cerrar desde un diagrama que no era el de la URL vuelve al diagrama activo', async () => {
+      await crear({ diagrama: 'Núcleo', entidad: 'Banco' });
+      cerrado.next(undefined);
+      expect(navegar).toHaveBeenCalledWith(['/diagramas-entidades', 'Aparte'], { replaceUrl: true });
+    });
+
+    it('quitar la entidad de la URL (atrás) cierra el diálogo sin navegar', async () => {
+      const fixture = await crear({ diagrama: 'Núcleo', entidad: 'Cuenta' });
+      fixture.componentRef.setInput('entidad', undefined);
+      await fixture.whenStable();
+      expect(cerrarDialogo).toHaveBeenCalledTimes(1);
+      cerrado.next(undefined);
+      expect(navegar).not.toHaveBeenCalled();
+    });
+
+    it('al destruir la página cierra el diálogo y no navega', async () => {
+      const fixture = await crear({ diagrama: 'Núcleo', entidad: 'Cuenta' });
+      fixture.destroy();
+      expect(cerrarDialogo).toHaveBeenCalledTimes(1);
+      cerrado.next(undefined);
+      expect(navegar).not.toHaveBeenCalled();
     });
   });
 });

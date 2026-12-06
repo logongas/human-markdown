@@ -1,12 +1,14 @@
-import { signal } from '@angular/core';
+import { Signal, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
+import { Subject } from 'rxjs';
 
 import { SpecJson } from '../../../../api/spec/spec.model';
 import { RevisionService } from '../../../../core/revision/revision.service';
 import { Especificacion } from '../../../../core/spec/modelo';
 import { SpecService } from '../../../../core/spec/spec.service';
 import { PosicionesService } from '../../../../core/vista/posiciones.service';
+import { DialogoPantallaService } from '../../../pantalla/dialogos/dialogo-pantalla/dialogo-pantalla-service';
 import { DiagramaPantallaPagina } from './diagrama-pantalla-pagina';
 
 const json: SpecJson = {
@@ -46,9 +48,16 @@ describe('DiagramaPantallaPagina', () => {
   const personalizada = vi.fn<(clave: string) => boolean>(() => false);
   const posiciones = { posiciones: vi.fn<(clave: string) => null>(() => null), guardar: vi.fn(), personalizada, olvidar: vi.fn() };
   let navegar: ReturnType<typeof vi.spyOn>;
+  /** El diálogo falso: `afterClosed` es un `Subject` que el test emite para simular que la persona lo cierra. */
+  let cerrado: Subject<unknown>;
+  const cerrarDialogo = vi.fn();
+  const abrirDialogo = vi.fn();
 
   beforeEach(async () => {
     personalizada.mockReset().mockReturnValue(false);
+    cerrado = new Subject();
+    cerrarDialogo.mockReset();
+    abrirDialogo.mockReset().mockImplementation(() => ({ close: cerrarDialogo, afterClosed: () => cerrado.asObservable() }));
     await TestBed.configureTestingModule({
       imports: [DiagramaPantallaPagina],
       providers: [
@@ -56,6 +65,7 @@ describe('DiagramaPantallaPagina', () => {
         { provide: SpecService, useValue: { m, modelo: signal(m) } },
         { provide: PosicionesService, useValue: posiciones },
         { provide: RevisionService, useValue: revisionFalsa },
+        { provide: DialogoPantallaService, useValue: { open: abrirDialogo } },
       ],
     }).compileComponents();
     navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
@@ -220,6 +230,87 @@ describe('DiagramaPantallaPagina', () => {
       const fixture = await crear({ diagrama: 'Resto' });
       (fixture.componentInstance as unknown as { abrirDetalle(n: string): void }).abrirDetalle('P-03');
       expect(navegar).toHaveBeenCalledWith(['/diagramas-pantallas', 'Resto'], { queryParams: { pantalla: 'P-03' } });
+    });
+  });
+
+  describe('detalle en un diálogo', () => {
+    const pantallaDe = (llamada: number) => (abrirDialogo.mock.calls[llamada][1] as Signal<{ id: string } | null>)()?.id;
+
+    it('sin ?pantalla= no abre ningún diálogo', async () => {
+      await crear({ diagrama: 'Cuentas' });
+      expect(abrirDialogo).not.toHaveBeenCalled();
+    });
+
+    it('con ?pantalla= abre el diálogo «Pantalla» con la señal de la pantalla', async () => {
+      await crear({ diagrama: 'Cuentas', pantalla: 'P-02' });
+      expect(abrirDialogo).toHaveBeenCalledTimes(1);
+      expect(abrirDialogo.mock.calls[0][0]).toEqual({ titulo: 'Pantalla' });
+      expect(pantallaDe(0)).toBe('P-02');
+    });
+
+    it('un id que no existe en la spec no abre ningún diálogo ni lanza', async () => {
+      await crear({ diagrama: 'Cuentas', pantalla: 'P-99' });
+      expect(abrirDialogo).not.toHaveBeenCalled();
+    });
+
+    it('un id que no es una pantalla (una entidad) no abre ningún diálogo', async () => {
+      await crear({ diagrama: 'Cuentas', pantalla: 'Cuenta' });
+      expect(abrirDialogo).not.toHaveBeenCalled();
+    });
+
+    it('pulsar una caja solo navega (el diálogo lo abre la URL, no el clic)', async () => {
+      const fixture = await crear({ diagrama: 'Cuentas' });
+      caja(fixture, 'P-02').click();
+      expect(navegar).toHaveBeenCalledTimes(1);
+      expect(abrirDialogo).not.toHaveBeenCalled();
+    });
+
+    it('al llegar la pantalla a la URL con la página ya creada, abre el diálogo', async () => {
+      const fixture = await crear({ diagrama: 'Cuentas' });
+      fixture.componentRef.setInput('pantalla', 'P-01');
+      await fixture.whenStable();
+      expect(abrirDialogo).toHaveBeenCalledTimes(1);
+      expect(pantallaDe(0)).toBe('P-01');
+    });
+
+    it('cambiar la pantalla de la URL no abre otro diálogo y la señal pasa a la nueva', async () => {
+      const fixture = await crear({ diagrama: 'Cuentas', pantalla: 'P-01' });
+      fixture.componentRef.setInput('pantalla', 'P-02');
+      await fixture.whenStable();
+      expect(abrirDialogo).toHaveBeenCalledTimes(1);
+      expect(cerrarDialogo).not.toHaveBeenCalled();
+      expect(pantallaDe(0)).toBe('P-02');
+      expect(navegar).not.toHaveBeenCalled();
+    });
+
+    it('cuando la persona cierra el diálogo navega al diagrama sin parámetro y con replaceUrl', async () => {
+      await crear({ diagrama: 'Cuentas', pantalla: 'P-01' });
+      cerrado.next(undefined);
+      expect(navegar).toHaveBeenCalledTimes(1);
+      expect(navegar).toHaveBeenCalledWith(['/diagramas-pantallas', 'Cuentas'], { replaceUrl: true });
+    });
+
+    it('cerrar desde un diagrama que no era el de la URL vuelve al diagrama activo', async () => {
+      await crear({ diagrama: 'Cuentas', pantalla: 'P-03' });
+      cerrado.next(undefined);
+      expect(navegar).toHaveBeenCalledWith(['/diagramas-pantallas', 'Resto'], { replaceUrl: true });
+    });
+
+    it('quitar la pantalla de la URL (atrás) cierra el diálogo sin navegar', async () => {
+      const fixture = await crear({ diagrama: 'Cuentas', pantalla: 'P-01' });
+      fixture.componentRef.setInput('pantalla', undefined);
+      await fixture.whenStable();
+      expect(cerrarDialogo).toHaveBeenCalledTimes(1);
+      cerrado.next(undefined);
+      expect(navegar).not.toHaveBeenCalled();
+    });
+
+    it('al destruir la página cierra el diálogo y no navega', async () => {
+      const fixture = await crear({ diagrama: 'Cuentas', pantalla: 'P-01' });
+      fixture.destroy();
+      expect(cerrarDialogo).toHaveBeenCalledTimes(1);
+      cerrado.next(undefined);
+      expect(navegar).not.toHaveBeenCalled();
     });
   });
 });
