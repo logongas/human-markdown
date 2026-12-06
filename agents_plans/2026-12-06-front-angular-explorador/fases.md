@@ -46,7 +46,7 @@ Valen para planificar e implementar cualquier fase, y mandan sobre lo que diga u
 
 - [x] Fase 0 · Marco (hecha)
 - [x] Fase 1 · Componentes de `shared`
-- [ ] Fase 2 · Componentes de cada feature
+- [x] Fase 2 · Componentes de cada feature
 - [ ] Fase 3 · Páginas
 - [ ] Fase 4 · Diálogos
 - [ ] Fase 5 · Estilo visual
@@ -139,11 +139,16 @@ vistas).
 
 ## Fase 2 · Componentes de cada feature
 
-- [ ] Planificada
-- [ ] Implementada
+- [x] Planificada
+- [x] Implementada
 
 Carpeta de tareas: `tareas_fase2/`
 
+> **Lo que vale es `tareas_fase2/tareas.md`**: además de los componentes de cada feature, la fase incluye `core/spec/enlaces.ts` (id → ruta), la
+> ampliación de `Especificacion`, el recuento de progreso, `core/vista` (posiciones y exportar), `api/peticion` + `core/peticion` (`POST /api/Peticion`,
+> decidido ya), `mlt-colocacion-automatica` en `shared/common`, `mlt-operacion-enlace`, `mlt-ref-popover` abierto con `@defer` desde `mlt-ref`, y cambios
+> sobre la Fase 1 (`booleanAttribute` en `shared/ui`, `mlt-ref`). Se parte sin marcas de `vista.revisado`.
+>
 > La rueda de progreso y la barra total **ya las hace la Fase 1** (`mlt-progreso-rueda`, `mlt-progreso-barra`); aquí queda solo
 > `mlt-progreso-grupo` y «Exportar spec.json». Los nombres de feature `referencia`, `diagrama-entidad` y `diagrama-pantalla` ya están
 > decididos. Ver las reglas para todas las fases al principio.
