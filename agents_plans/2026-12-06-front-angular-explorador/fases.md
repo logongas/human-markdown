@@ -47,7 +47,7 @@ Valen para planificar e implementar cualquier fase, y mandan sobre lo que diga u
 - [x] Fase 0 · Marco (hecha)
 - [x] Fase 1 · Componentes de `shared`
 - [x] Fase 2 · Componentes de cada feature
-- [ ] Fase 3 · Páginas
+- [x] Fase 3 · Páginas
 - [ ] Fase 4 · Diálogos
 - [ ] Fase 5 · Estilo visual
 - [ ] Fase 6 · Cierre
@@ -213,10 +213,16 @@ Fase 1.
 
 ## Fase 3 · Páginas
 
-- [ ] Planificada
-- [ ] Implementada
+- [x] Planificada
+- [x] Implementada
 
 Carpeta de tareas: `tareas_fase3/`
+
+> **Lo que vale es `tareas_fase3/tareas.md`**: además de las 12 páginas y sus `<f>.routes.ts`, la fase incluye `core/navegacion` (`FlashService` y los matchers de
+> segmento opcional, que reutilizan la página al cambiar de elemento), la URL del detalle de un diagrama **por queryParam** (`/diagramas-entidades/<diagrama>?entidad=X`,
+> `?pantalla=P-nn`; decidido), `mlt-cabecera-panel` en `shared/common`, `mlt-chip-tipo` en `features/referencia`, las claves de posiciones y de progreso de los diagramas, y
+> cambios sobre la Fase 1 y 2 (`mlt-chip`, `enlaces.ts`, los tres diagramas, `mlt-ref`, `mlt-ficha-entidad`, `pantallaDelPaso`). La ruta `progreso` lleva `data: { robot: false }`
+> (decidido). Cada página guarda su lógica en un `.ts` puro al lado.
 
 ### Qué hay que hacer
 
