@@ -1,0 +1,11 @@
+@if (cargando()) {
+  <mat-progress-bar mode="indeterminate" />
+} @else if (errores().length) {
+  <div class="c-cargando__errores" role="alert">
+    @for (error of errores(); track error) {
+      <p>{{ error }}</p>
+    }
+  </div>
+} @else {
+  <ng-content />
+}
