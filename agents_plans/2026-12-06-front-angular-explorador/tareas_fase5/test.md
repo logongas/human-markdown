@@ -1,3 +1,7 @@
+---
+description: Cómo se está probando la fase 5 del front y dónde se quedó.
+---
+
 # Cómo se está probando la Fase 5 (y dónde se quedó)
 
 Nota para retomar en una sesión nueva con `/do-implementar-fase 5`. No es parte del plan: es el estado de la comprobación.
