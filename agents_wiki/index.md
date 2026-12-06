@@ -31,7 +31,7 @@ está construida y por qué.
 ## Front
 
 - [Arquitectura del front](front/arquitectura.md) — Carpetas de front/src/app (api, core, shared, features), dónde va cada cosa, cómo se nombra, las rutas y quién puede importar de quién
-- [Glosario del front](front/glosario.md) — Las palabras propias del front (funcionalidad, página, diálogo, marco, token de sistema, token de diseño, estado privado, global, layout…) y qué significan
-- [Decisiones del front](front/ADR.md) — Decisiones del front - Material en vez de componentes propios, solo *-overrides, un servicio por diálogo, botón propio, globales g-- y carpetas sNN_ de SASS
+- [Glosario del front](front/glosario.md) — Las palabras propias del front (funcionalidad, página, diálogo, marco, detalle, flash, vista partida, token de sistema, token de diseño, estado privado, global, layout…) y qué significan
+- [Decisiones del front](front/ADR.md) — Decisiones del front - Material en vez de componentes propios, solo *-overrides, un servicio por diálogo, botón propio, globales g--, carpetas sNN_ de SASS, matcher para segmentos opcionales, detalle por parámetro de consulta y páginas creadas con los datos ya cargados
 - [Diálogos](front/dialogo/TEMA.md) — Cómo se hace un diálogo (componente de contenido dentro de mlt-dialogo y un servicio con open()), el marco mlt-dialogo y ejemplos de mensaje y confirmación
 - [Sistema de diseño](front/sistema-diseno/TEMA.md) — El SASS del front - carpeta styles/ (s01 a s06), tokens de sistema --mlt-sys-*, tokens de diseño y estado privado de cada componente, globales g--, layouts l- y cómo se personaliza Angular Material

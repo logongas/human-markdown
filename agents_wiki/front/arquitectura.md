@@ -90,8 +90,9 @@ Refleja el API del back: una carpeta por controller, en kebab-case y sin `Contro
 
 ## core/
 
-Servicios sin interfaz comunes a toda la app, cada uno en la carpeta de su tema. Si hay sesión, va
-en `core/auth/`: quién ha entrado, los guards (sin sesión, al login; con sesión, fuera del login) y
+Servicios y funciones sin interfaz comunes a toda la app, cada uno en la carpeta de su tema
+(`core/navegacion/` tiene el destacado temporal de un elemento, el *flash*, y los matchers de
+ruta). Un tema puede usar a otro de `core/` si no hay ciclos. Si hay sesión, va en `core/auth/`: quién ha entrado, los guards (sin sesión, al login; con sesión, fuera del login) y
 el interceptor que manda al login cuando el back dice que la sesión ha caducado.
 
 ## shared/
@@ -105,6 +106,8 @@ el interceptor que manda al login cuando el back dice que la sesión ha caducado
 - `common/`: lo propio de esta app que no es una funcionalidad: el marco.
   - `main-layout`: `mat-sidenav-container` con el menú a la izquierda y el `<router-outlet>` a la
     derecha. En móvil el menú flota (`mode="over"`) y en escritorio se queda fijo (`mode="side"`).
+    El menú y el `<router-outlet>` solo se crean cuando los datos que leen ya han cargado
+    (ADR-09 de [ADR.md](ADR.md)).
   - `cabecera`: `mat-toolbar`, con el menú del usuario en un `mat-menu`.
   - `menu-lateral`: `mat-nav-list` con un `<a mat-list-item routerLink="...">` por opción.
   - `pie`.
@@ -148,7 +151,9 @@ una subcarpeta por componente y solo si tiene algo:
 | `componentes/` | Componentes de negocio reutilizables: fichas, resúmenes | `mlt-*` | Sí: es lo que es solo de esta app |
 
 - **Páginas**: lo que más hay y lo más sencillo. Un `.ts` que pide los datos a `api/` y un `.html`
-  que coloca componentes de `shared/`. En sus plantillas solo aparecen dos etiquetas de Material,
+  que coloca componentes de `shared/`. Lo que decide qué enseña (qué elemento está activo según la
+  URL, los grupos de una lista, un resumen) va en un `.ts` puro al lado de la página, con su
+  `.spec.ts`. En sus plantillas solo aparecen dos etiquetas de Material,
   `mat-icon` y `mat-progress-bar`; todo lo demás llega envuelto en un `mlt-*`:
 
   ```html
@@ -207,6 +212,11 @@ export const routes: Routes = [
 
 - Las URL van en plural y en kebab-case (`/productos`, `/pedidos/:id`), aunque las carpetas vayan
   en singular.
+- Si `/productos` y `/productos/:id` enseñan la misma página (lista y panel), son **un solo
+  `Route` con un `matcher`** de `core/navegacion/matchers.ts`, no dos (ADR-07 de [ADR.md](ADR.md)).
+  Con `withComponentInputBinding` el segmento llega a la página como `input()`.
+- El detalle de un elemento que se abre encima de una página (un diálogo) va en un parámetro de
+  consulta (`?entidad=Cuenta`), no en un segmento (ADR-08 de [ADR.md](ADR.md)).
 - Las subfuncionalidades cuelgan de una ruta sin página (`administracion`) que solo agrupa sus
   `children`.
 
@@ -219,7 +229,7 @@ está en la carpeta equivocada.
 |---------|-------------------|
 | `features/` | `shared/`, `api/` y los `componentes/` y `dialogos/` de otra funcionalidad |
 | `shared/common/` | `shared/ui/`, `core/` y `api/` |
-| `core/` | `api/` |
+| `core/` | `api/` y otro tema de `core/` si no hay ciclos |
 | `shared/ui/` | Solo de `shared/ui/` |
 | `api/` | Solo de `api/` |
 
