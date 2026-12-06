@@ -48,7 +48,7 @@ Valen para planificar e implementar cualquier fase, y mandan sobre lo que diga u
 - [x] Fase 1 · Componentes de `shared`
 - [x] Fase 2 · Componentes de cada feature
 - [x] Fase 3 · Páginas
-- [ ] Fase 4 · Diálogos
+- [x] Fase 4 · Diálogos
 - [ ] Fase 5 · Estilo visual
 - [ ] Fase 6 · Cierre
 
@@ -256,10 +256,14 @@ Las que no se resolvieron antes y afecten a las rutas (por ejemplo, ruta hija o 
 
 ## Fase 4 · Diálogos
 
-- [ ] Planificada
-- [ ] Implementada
+- [x] Planificada
+- [x] Implementada
 
 Carpeta de tareas: `tareas_fase4/`
+
+> **Lo que vale es `tareas_fase4/tareas.md`**: además de `dialogo-entidad`, `dialogo-pantalla`, `dialogo-peticion` y `robot`, la fase incluye `core/navegacion/detalle-en-url.ts` (la URL abre y cierra el
+> diálogo; las páginas de diagrama lo usan) y `datos-ruta.ts` (leer `data.robot`), la lógica pura del robot, y cambios sobre la Fase 0, 1, 2 y 3 (`mlt-boton-flotante` fijo, `askFila` en `mlt-tabla`, `data-ask` en
+> `mlt-titulo`, las dos páginas de diagrama y `main-layout`). «Enviar» es `POST /api/Peticion` (decidido en la Fase 2). Los diálogos de detalle van en `features/entidad/dialogos/` y `features/pantalla/dialogos/`.
 
 ### Qué hay que hacer
 
