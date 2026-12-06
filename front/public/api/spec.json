@@ -2665,36 +2665,7 @@
         }
       }
     },
-    "revisado": {
-      "CU-04": {
-        "huella": "7a9cd5ed",
-        "fecha": "2026-12-05"
-      },
-      "P-04": {
-        "huella": "ea2adab5",
-        "fecha": "2026-12-05"
-      },
-      "VAL-09": {
-        "huella": "bed8892b",
-        "fecha": "2026-12-05"
-      },
-      "accion:Cuenta.Borrar": {
-        "huella": "5ebec667",
-        "fecha": "2026-12-05"
-      },
-      "diagrama:entidades/Cuentas y transferencias": {
-        "huella": "a8061739",
-        "fecha": "2026-12-05"
-      },
-      "entidad:Cuenta": {
-        "huella": "609d37d9",
-        "fecha": "2026-12-05"
-      },
-      "seccion:Resumen": {
-        "huella": "daac28d3",
-        "fecha": "2026-12-05"
-      }
-    },
+    "revisado": {},
     "pendiente": {
       "S-01": {
         "huella": "fa506686",

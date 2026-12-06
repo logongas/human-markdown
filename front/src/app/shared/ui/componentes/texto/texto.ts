@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 
 /** Párrafo de texto, normal o destacado. */
 @Component({
@@ -6,5 +6,5 @@ import { Component, input } from '@angular/core';
   templateUrl: './texto.html',
 })
 export class Texto {
-  readonly destacado = input(false);
+  readonly destacado = input(false, { transform: booleanAttribute });
 }

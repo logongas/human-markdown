@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, input, model } from '@angular/core';
+import { booleanAttribute, Component, ElementRef, inject, input, model } from '@angular/core';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
 
@@ -22,14 +22,14 @@ export class Tarjeta {
   readonly titulo = input<string>();
   /** Nombre del icono de Material Symbols. */
   readonly icono = input<string>();
-  readonly plegable = input(false);
+  readonly plegable = input(false, { transform: booleanAttribute });
   readonly borde = input<'ninguno' | 'izquierdo' | 'superior'>('ninguno');
   /** Color del borde. */
   readonly tono = input<Tono>('neutro');
   /** Borde discontinuo (por ejemplo, una operación «no permitida»). */
-  readonly discontinua = input(false);
+  readonly discontinua = input(false, { transform: booleanAttribute });
   /** Tarjeta clicable: quien la usa escucha el `(click)`. */
-  readonly pulsable = input(false);
+  readonly pulsable = input(false, { transform: booleanAttribute });
   readonly ask = input<string>();
   /** Estado de plegado; solo tiene efecto si la tarjeta es `plegable`. */
   readonly plegada = model(false);

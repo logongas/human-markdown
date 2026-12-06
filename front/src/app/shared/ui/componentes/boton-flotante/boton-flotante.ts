@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 
 /** Botón circular con icono (o contenido proyectado), en línea o fijo en la esquina inferior derecha. */
@@ -14,7 +14,7 @@ export class BotonFlotante {
   readonly icono = input<string>();
   readonly posicion = input<'en-linea' | 'fija'>('en-linea');
   readonly tamano = input<'normal' | 'pequeno'>('normal');
-  readonly activo = input(false);
-  readonly deshabilitado = input(false);
+  readonly activo = input(false, { transform: booleanAttribute });
+  readonly deshabilitado = input(false, { transform: booleanAttribute });
   readonly ask = input<string>();
 }

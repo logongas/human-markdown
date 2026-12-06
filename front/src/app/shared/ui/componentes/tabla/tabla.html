@@ -12,7 +12,7 @@
             [class.c-tabla__celda--destacada]="columna.destacada()"
             [class.c-tabla__celda--numerica]="columna.numerica()">
           @if (columna.celda(); as celda) {
-            <ng-container *ngTemplateOutlet="celda; context: { $implicit: fila }" />
+            <ng-container [ngTemplateOutlet]="celda" [ngTemplateOutletContext]="{ $implicit: fila }" />
           } @else {
             {{ valor(fila, columna.campo()) }}
           }
@@ -34,9 +34,9 @@
 @if (conTarjeta()) {
   <mat-card class="c-tabla__tarjeta">
     <mat-card-content>
-      <ng-container *ngTemplateOutlet="tabla" />
+      <ng-container [ngTemplateOutlet]="tabla" />
     </mat-card-content>
   </mat-card>
 } @else {
-  <ng-container *ngTemplateOutlet="tabla" />
+  <ng-container [ngTemplateOutlet]="tabla" />
 }

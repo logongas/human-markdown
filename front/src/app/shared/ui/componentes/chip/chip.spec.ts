@@ -12,9 +12,19 @@ class HostPulsable {
   pulsados = 0;
 }
 
+@Component({
+  imports: [Chip],
+  template: `
+    <mlt-chip class="suelto" mono pulsable invertido tachado>Suelto</mlt-chip>
+    <mlt-chip class="enlazado" [mono]="true" [pulsable]="true" [invertido]="true" [tachado]="true">Enlazado</mlt-chip>
+    <mlt-chip class="falso" [mono]="false" [pulsable]="false" [invertido]="false" [tachado]="false">Falso</mlt-chip>
+  `,
+})
+class HostBooleanos {}
+
 describe('Chip', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [Chip, HostPulsable], providers: [provideRouter([])] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [Chip, HostPulsable, HostBooleanos], providers: [provideRouter([])] }).compileComponents();
   });
 
   async function crear(entradas: Record<string, unknown> = {}) {
@@ -123,5 +133,33 @@ describe('Chip', () => {
     await fixture.whenStable();
     (fixture.nativeElement as HTMLElement).querySelector('button')!.click();
     expect(fixture.componentInstance.pulsados).toBe(1);
+  });
+
+  describe('booleanos como atributo suelto', () => {
+    async function host() {
+      const fixture = TestBed.createComponent(HostBooleanos);
+      await fixture.whenStable();
+      return fixture.nativeElement as HTMLElement;
+    }
+
+    it('<mlt-chip mono pulsable> equivale a [mono]="true" [pulsable]="true"', async () => {
+      const el = await host();
+      const suelto = el.querySelector('.suelto button.c-chip')!;
+      expect(suelto).not.toBeNull();
+      for (const m of ['mono', 'invertido', 'tachado']) {
+        expect(suelto.classList.contains(`c-chip--${m}`)).toBe(true);
+      }
+      const enlazado = el.querySelector('.enlazado button.c-chip')!;
+      expect(suelto.className).toBe(enlazado.className);
+    });
+
+    it('con [x]="false" no se aplica ningún modificador y no es un button', async () => {
+      const el = await host();
+      expect(el.querySelector('.falso button')).toBeNull();
+      const falso = el.querySelector('.falso span.c-chip')!;
+      for (const m of ['mono', 'invertido', 'tachado']) {
+        expect(falso.classList.contains(`c-chip--${m}`)).toBe(false);
+      }
+    });
   });
 });

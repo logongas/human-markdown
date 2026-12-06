@@ -1,0 +1,19 @@
+// Solo la estructura necesaria para medir y dibujar las flechas; el aspecto es de la Fase 5.
+.c-caso-arbol {
+  overflow-x: auto;
+
+  &__nodo {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  &__flechas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+}

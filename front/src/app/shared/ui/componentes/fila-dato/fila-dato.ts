@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { booleanAttribute, Component, computed, input } from '@angular/core';
 
 /** Fila con una etiqueta y su valor (contenido proyectado) en rejilla, con una ranura `[extra]` al final. */
 @Component({
@@ -8,7 +8,7 @@ import { Component, computed, input } from '@angular/core';
 export class FilaDato {
   readonly etiqueta = input.required<string>();
   readonly anchoEtiqueta = input<'estrecho' | 'normal' | 'ancho'>('normal');
-  readonly mono = input(false);
+  readonly mono = input(false, { transform: booleanAttribute });
 
   protected readonly clases = computed(() => ({
     'c-fila-dato': true,

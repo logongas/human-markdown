@@ -1,6 +1,7 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
+  booleanAttribute,
   Component,
   computed,
   contentChild,
@@ -80,20 +81,20 @@ export class Diagrama {
 
   readonly nodos = input.required<{ id: string }[]>();
   readonly aristas = input<AristaDiagrama[]>([]);
-  readonly vertical = input(false);
+  readonly vertical = input(false, { transform: booleanAttribute });
   readonly colGap = input(90);
   readonly rowGap = input(28);
   readonly pad = input(30);
   readonly roots = input<string[] | undefined>(undefined);
-  readonly longest = input(false);
-  readonly directional = input(false);
-  readonly backBelow = input(false);
-  readonly fitLabels = input(false);
-  readonly draggable = input(false);
+  readonly longest = input(false, { transform: booleanAttribute });
+  readonly directional = input(false, { transform: booleanAttribute });
+  readonly backBelow = input(false, { transform: booleanAttribute });
+  readonly fitLabels = input(false, { transform: booleanAttribute });
+  readonly draggable = input(false, { transform: booleanAttribute });
   /** Con `false` no hay punta de flecha. */
-  readonly arrows = input(true);
+  readonly arrows = input(true, { transform: booleanAttribute });
   /** Zoom de ajuste: reduce el diagrama (mínimo 60 %) una vez si no cabe en el contenedor. */
-  readonly ajustar = input(true);
+  readonly ajustar = input(true, { transform: booleanAttribute });
   /** Posiciones de las cajas; vacío o `null` es la colocación automática. */
   readonly posicionesGuardadas = input<Record<string, Punto> | null>(null);
   /** Se vuelca en `data-ask` del contenedor. */

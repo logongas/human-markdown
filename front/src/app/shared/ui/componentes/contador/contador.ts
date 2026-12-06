@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { booleanAttribute, Component, computed, input } from '@angular/core';
 
 import { Tono } from '../../tono';
 
@@ -12,7 +12,7 @@ export class Contador {
   readonly tono = input<Tono>('neutro');
   readonly forma = input<'pildora' | 'circulo'>('pildora');
   /** Para usarlo sobre un fondo oscuro o activo. */
-  readonly invertido = input(false);
+  readonly invertido = input(false, { transform: booleanAttribute });
   readonly titulo = input<string>();
 
   protected readonly clases = computed(() => ({

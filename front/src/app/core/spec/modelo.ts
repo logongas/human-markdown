@@ -8,7 +8,7 @@ import {
   SpecRegla,
   SpecVista,
 } from '../../api/spec/spec.model';
-import { huella, REGLA_TIPOS, TipoRegla, tipoRef } from './referencias';
+import { cuantos, huella, REGLA_TIPOS, TipoRegla, tipoRef } from './referencias';
 
 /* ------------------------------------------------------------------ */
 /* Modelo derivado de spec.json: lo que la vista necesita, con las     */
@@ -174,6 +174,31 @@ export interface Estados {
 export interface Diagrama {
   nombre: string;
   items: string[];
+}
+
+/** Lo que cubre un requisito: casos de uso, operaciones y reglas. */
+export interface Cobertura {
+  casos: CasoUso[];
+  operaciones: Operacion[];
+  reglas: Regla[];
+}
+
+/** Un diagrama listo para enseñar: lo declarado que existe, lo que falta y el completo. */
+export interface DiagramaVista {
+  /** «Diagrama completo» / «Todas las entidades» / «Todas las pantallas» en el completo. */
+  nombre: string;
+  /** Solo los que existen en la spec. */
+  items: string[];
+  /** Los declarados que no existen. */
+  faltan: string[];
+  completo: boolean;
+  /** «3 entidades», «1 pantalla». */
+  sub: string;
+}
+
+/** Dónde vive una regla: «Transferencia › Enviar», «Cuenta» o «P-04». */
+export function propietarioDeRegla(r: Regla): string {
+  return r.pantalla ? r.pantalla : r.accion ? `${r.entidad} › ${r.accion}` : (r.entidad ?? '');
 }
 
 /** Cualquier cosa que tenga identificador y se pueda señalar con una referencia. */
@@ -442,7 +467,77 @@ export class Especificacion {
   }
 
   /** Dónde vive una regla: «Transferencia › Enviar», «Cuenta» o «P-04». */
-  ruleOwner = (r: Regla): string => (r.pantalla ? r.pantalla : r.accion ? `${r.entidad} › ${r.accion}` : (r.entidad ?? ''));
+  ruleOwner = (r: Regla): string => propietarioDeRegla(r);
+
+  /* actores */
+
+  /** Casos de uso de un actor: los que nombra en `puede` y los suyos (`actor`), en el orden del modelo. */
+  casosDeActor(nombre: string): CasoUso[] {
+    const ids = new Set(lista(this.actores.find((a) => a.nombre === nombre)?.puede).filter((p) => this.byId[p]?.tipo === 'CU'));
+    return this.casos.filter((c) => c.actor === nombre || ids.has(c.id));
+  }
+
+  /** Lo que el actor `puede` y no es ningún id conocido (texto libre). */
+  puedeLibreDeActor(nombre: string): string[] {
+    return lista(this.actores.find((a) => a.nombre === nombre)?.puede).filter((p) => !this.byId[p]);
+  }
+
+  /** Operaciones del actor que no lanza ningún paso de sus casos de uso. */
+  operacionesSueltasDeActor(nombre: string): Operacion[] {
+    const lanzadas = new Set(
+      this.casosDeActor(nombre).flatMap((c) => c.pasos.filter((p) => p.accion).map((p) => `${p.accion!.entidad}.${p.accion!.nombre}`)),
+    );
+    return this.acciones.filter((a) => a.actor === nombre && !lanzadas.has(a.key));
+  }
+
+  /* requisitos */
+
+  coberturaDeReq(rid: string): Cobertura {
+    return { casos: this.casosDeReq(rid), operaciones: this.accionesDeReq(rid), reglas: this.reglasDeReq(rid) };
+  }
+
+  /** Requisitos imprescindibles que no cubre ningún caso de uso, regla ni operación. */
+  requisitosSinCubrir(): Requisito[] {
+    return this.requisitos.filter((r) => {
+      if (r.prioridad !== 'imprescindible') return false;
+      const c = this.coberturaDeReq(r.id);
+      return !c.casos.length && !c.operaciones.length && !c.reglas.length;
+    });
+  }
+
+  /* reglas y entidades */
+
+  reglasDeTipo(tipo: TipoRegla): Regla[] {
+    return this.reglas.filter((r) => r.tipo === tipo);
+  }
+
+  /** Operaciones de una entidad que se permiten (sin las declaradas con «no» ni las implícitas). */
+  operacionesPermitidasDe(entidad: string): Operacion[] {
+    return this.operacionesDe(entidad).filter((o) => !o.no && !o.implicita);
+  }
+
+  /* diagramas */
+
+  /** Los diagramas declarados (con lo que existe y lo que falta) y, siempre al final, el completo. */
+  diagramasDe(tipo: 'entidades' | 'pantallas'): DiagramaVista[] {
+    const uno = tipo === 'entidades' ? 'entidad' : 'pantalla';
+    const varios = tipo === 'entidades' ? 'entidades' : 'pantallas';
+    const todos = tipo === 'entidades' ? this.entidades.map((e) => e.nombre) : this.breadboard().map((p) => p.id);
+    const conocidos = new Set(todos);
+    const declarados = this.diagramas[tipo];
+    const vistas: DiagramaVista[] = declarados.map((d) => {
+      const items = d.items.filter((x) => conocidos.has(x));
+      return { nombre: d.nombre, items, faltan: d.items.filter((x) => !conocidos.has(x)), completo: false, sub: cuantos(items.length, uno, varios) };
+    });
+    vistas.push({
+      nombre: declarados.length ? 'Diagrama completo' : `Todas las ${varios}`,
+      items: todos,
+      faltan: [],
+      completo: true,
+      sub: cuantos(todos.length, uno, varios),
+    });
+    return vistas;
+  }
 
   /* ---------------------------- revisado ---------------------------- */
 

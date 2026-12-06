@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { booleanAttribute, Component, computed, input } from '@angular/core';
 
 import { Tono } from '../../tono';
 
@@ -10,7 +10,7 @@ import { Tono } from '../../tono';
 export class Punto {
   readonly tono = input<Tono>('neutro');
   readonly tamano = input<'normal' | 'pequeno'>('normal');
-  readonly halo = input(false);
+  readonly halo = input(false, { transform: booleanAttribute });
   readonly forma = input<'circulo' | 'cuadrado'>('circulo');
   readonly titulo = input<string>();
 

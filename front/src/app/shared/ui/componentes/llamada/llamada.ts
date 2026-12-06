@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { booleanAttribute, Component, computed, input } from '@angular/core';
 
 import { Tono } from '../../tono';
 
@@ -12,11 +12,11 @@ import { Tono } from '../../tono';
 export class Llamada {
   readonly tono = input<Tono>('neutro');
   /** Rodea el contenido de comillas «». */
-  readonly cita = input(false);
+  readonly cita = input(false, { transform: booleanAttribute });
   /** Texto que va delante, como «Si no:» o «p. ej.». */
   readonly prefijo = input<string>();
-  readonly mono = input(false);
-  readonly discontinua = input(false);
+  readonly mono = input(false, { transform: booleanAttribute });
+  readonly discontinua = input(false, { transform: booleanAttribute });
 
   protected readonly clases = computed(() => ({
     'c-llamada': true,

@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { booleanAttribute, Component, computed, inject, input } from '@angular/core';
 
 import { RevisionService } from '../../../core/revision/revision.service';
 import { Check } from '../../ui/componentes/check/check';
@@ -16,7 +16,7 @@ export class RevisionCheck {
 
   readonly clave = input.required<string>();
   /** No enseña el progreso de lo que tiene dentro. */
-  readonly sinTotal = input(false);
+  readonly sinTotal = input(false, { transform: booleanAttribute });
 
   protected readonly existe = computed(() => this.revision.has(this.clave()));
   protected readonly estado = computed(() => this.revision.estado(this.clave()) ?? 'no');

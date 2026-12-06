@@ -1,4 +1,4 @@
-import { Component, input, model, output } from '@angular/core';
+import { booleanAttribute, Component, input, model, output } from '@angular/core';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 
@@ -14,7 +14,7 @@ export class CampoEdicion {
   readonly filas = input(3);
   /** Texto de ayuda mientras está vacío (`placeholder`). */
   readonly marcador = input<string>();
-  readonly deshabilitado = input(false);
+  readonly deshabilitado = input(false, { transform: booleanAttribute });
   readonly ask = input<string>();
   readonly valor = model('');
   /** Se emite con Ctrl+Enter o Cmd+Enter (solo en el área). */

@@ -6,6 +6,15 @@ import { SpecService } from '../spec/spec.service';
 
 export type EstadoRevision = 'ok' | 'cambio' | 'no';
 
+/** Recuento de piezas por estado; `falta` = `cambio` + `no`. */
+export interface Cuenta {
+  ok: number;
+  cambio: number;
+  no: number;
+  total: number;
+  falta: number;
+}
+
 /**
  * Checks de revisado. Se guardan en el navegador; si no hay nada guardado, se parte de vista.revisado de la
  * spec. Una marca vale si su huella coincide con la actual; si no, sale como «cambió desde que lo revisaste».
@@ -66,6 +75,14 @@ export class RevisionService {
   progreso(keys: string | string[]): { hechos: number; total: number } {
     const todas = [...this.subarbol(([] as string[]).concat(keys))];
     return { hechos: todas.filter((k) => this.estado(k) === 'ok').length, total: todas.length };
+  }
+
+  /** Cuenta una a una las claves (solo el check propio de cada una; una clave desconocida cuenta como «no»). */
+  cuenta(keys: string[]): Cuenta {
+    const c = { ok: 0, cambio: 0, no: 0, total: keys.length, falta: 0 };
+    for (const k of keys) c[this.estado(k) ?? 'no']++;
+    c.falta = c.cambio + c.no;
+    return c;
   }
 
   toggle(key: string): void {

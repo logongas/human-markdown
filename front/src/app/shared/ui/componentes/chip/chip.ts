@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { booleanAttribute, Component, computed, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 
@@ -13,17 +13,17 @@ import { Tono } from '../../tono';
 })
 export class Chip {
   readonly tono = input<Tono>('neutro');
-  readonly mono = input(false);
+  readonly mono = input(false, { transform: booleanAttribute });
   readonly forma = input<'rectangulo' | 'pildora'>('rectangulo');
   readonly tamano = input<'normal' | 'pequeno'>('normal');
   /** Para usarlo sobre un fondo oscuro o activo. */
-  readonly invertido = input(false);
-  readonly tachado = input(false);
+  readonly invertido = input(false, { transform: booleanAttribute });
+  readonly tachado = input(false, { transform: booleanAttribute });
   /** Nombre del icono que va al final (p. ej. `arrow_forward`). */
   readonly iconoFinal = input<string>();
   readonly titulo = input<string>();
   readonly enlace = input<string | unknown[]>();
-  readonly pulsable = input(false);
+  readonly pulsable = input(false, { transform: booleanAttribute });
   readonly ask = input<string>();
 
   protected readonly clases = computed(() => ({
