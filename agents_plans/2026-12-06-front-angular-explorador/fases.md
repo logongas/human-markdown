@@ -49,7 +49,7 @@ Valen para planificar e implementar cualquier fase, y mandan sobre lo que diga u
 - [x] Fase 2 · Componentes de cada feature
 - [x] Fase 3 · Páginas
 - [x] Fase 4 · Diálogos
-- [ ] Fase 5 · Estilo visual
+- [x] Fase 5 · Estilo visual
 - [ ] Fase 6 · Cierre
 
 ---
@@ -289,10 +289,12 @@ Si «Enviar» es simulado o usa `POST /api/Peticion` (si no se decidió en la Fa
 
 ## Fase 5 · Estilo visual
 
-- [ ] Planificada
-- [ ] Implementada
+- [x] Planificada
+- [x] Implementada
 
 Carpeta de tareas: `tareas_fase5/`
+
+> **Lo que vale es `tareas_fase5/tareas.md`**: 24 tareas en 2 grupos. Decidido con el usuario: **sin botón propio** (ADR-04 descartado: todo `matButton`/`matIconButton` con `mat.button-overrides`), prototipo **redondeado a las escalas** del sistema, **escalas de espacio y de letra redefinidas** (pasos finos al principio y cada vez más separados, con migración de usos en la tarea 01) y arreglo previo de NG0919. Incluye las escalas y tonos de sistema, los overrides de Material y el `.scss` de cada componente; la comprobación en navegador exige capturas de todo el prototipo y de la app lado a lado.
 
 ### Qué hay que hacer
 
