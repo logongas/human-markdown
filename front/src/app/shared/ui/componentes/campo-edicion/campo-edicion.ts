@@ -7,6 +7,7 @@ import { MatInput } from '@angular/material/input';
   selector: 'mlt-campo-edicion',
   imports: [MatFormField, MatLabel, MatInput],
   templateUrl: './campo-edicion.html',
+  styleUrl: './campo-edicion.scss',
 })
 export class CampoEdicion {
   readonly etiqueta = input.required<string>();

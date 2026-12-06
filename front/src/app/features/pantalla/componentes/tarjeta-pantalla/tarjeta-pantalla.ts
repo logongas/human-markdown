@@ -12,6 +12,7 @@ import { Wireframe } from '../wireframe/wireframe';
   selector: 'mlt-tarjeta-pantalla',
   imports: [Tarjeta, Chip, RevisionProgreso, Wireframe],
   templateUrl: './tarjeta-pantalla.html',
+  styleUrl: './tarjeta-pantalla.scss',
 })
 export class TarjetaPantalla {
   private readonly router = inject(Router);

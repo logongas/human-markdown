@@ -1,11 +1,11 @@
 // Solo posición y tamaño. El bloque es el host (`l-rejilla`), por eso se escribe con :host.
 :host {
   // Tokens de diseño
-  --rejilla-ancho-minimo-estrecho: 180px;
-  --rejilla-ancho-minimo-normal: 260px;
-  --rejilla-ancho-minimo-ancho: 360px;
-  --rejilla-gap-normal: var(--mlt-sys-margin-4);
-  --rejilla-gap-estrecha: var(--mlt-sys-margin-2);
+  --rejilla-ancho-minimo-estrecho: var(--mlt-sys-ancho-rejilla-estrecha);
+  --rejilla-ancho-minimo-normal: var(--mlt-sys-ancho-rejilla-normal);
+  --rejilla-ancho-minimo-ancho: var(--mlt-sys-ancho-rejilla-ancha);
+  --rejilla-gap-normal: var(--mlt-sys-margin-7);
+  --rejilla-gap-estrecha: var(--mlt-sys-margin-4);
 
   // Estado privado
   --rejilla-privateState-ancho-minimo: var(--rejilla-ancho-minimo-normal);

@@ -1,5 +1,5 @@
 <mlt-tarjeta class="c-accion-pantalla" [ask]="ask()">
-  <div class="l-flex l-flex--direction-column l-flex--gap-2">
+  <div class="l-flex l-flex--direction-column l-flex--gap-4">
     <div class="c-accion-pantalla__cabecera l-extremo">
       <span class="l-extremo__area-izquierda"><mlt-texto-enlazado [texto]="texto()" /></span>
       <mlt-ref class="l-extremo__area-derecha" [id]="accion().caso.id" />
@@ -8,7 +8,7 @@
       <mlt-operacion [operacion]="operacion" [conEntidad]="true" [sinId]="true" />
     }
     @if (accion().reglas.length) {
-      <div class="c-accion-pantalla__reglas l-flex l-flex--direction-column l-flex--gap-1">
+      <div class="c-accion-pantalla__reglas l-flex l-flex--direction-column l-flex--gap-2">
         @for (regla of accion().reglas; track regla.id) {
           <mlt-regla-fila [regla]="regla" />
         }

@@ -8,6 +8,7 @@ import { VistaPartida } from '../../layout/vista-partida/vista-partida';
   selector: 'mlt-vista-partida-item',
   imports: [RouterLink],
   templateUrl: './vista-partida-item.html',
+  styleUrl: './vista-partida-item.scss',
 })
 export class VistaPartidaItem {
   private readonly padre = inject(VistaPartida);

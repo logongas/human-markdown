@@ -73,7 +73,7 @@ const aPuntos = (pos: Posiciones): Record<string, Punto> =>
   selector: 'mlt-diagrama',
   imports: [NgTemplateOutlet],
   templateUrl: './diagrama.html',
-  styleUrl: './diagrama.scss',
+  styleUrls: ['./diagrama.scss', './diagrama-aristas.scss'],
 })
 export class Diagrama {
   private readonly document = inject(DOCUMENT);
@@ -91,6 +91,8 @@ export class Diagrama {
   readonly backBelow = input(false, { transform: booleanAttribute });
   readonly fitLabels = input(false, { transform: booleanAttribute });
   readonly draggable = input(false, { transform: booleanAttribute });
+  /** Las etiquetas de las aristas solo se ven en las resaltadas (al pasar el ratón por una caja); sin resaltar, ocultas. */
+  readonly etiquetasAlResaltar = input(false, { transform: booleanAttribute });
   /** Con `false` no hay punta de flecha. */
   readonly arrows = input(true, { transform: booleanAttribute });
   /** Zoom de ajuste: reduce el diagrama (mínimo 60 %) una vez si no cabe en el contenedor. */

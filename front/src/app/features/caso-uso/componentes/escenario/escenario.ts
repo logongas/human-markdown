@@ -33,6 +33,7 @@ const ESC_TONOS: Record<string, Tono> = {
   selector: 'mlt-escenario',
   imports: [NgTemplateOutlet, Tarjeta, RevisionCheck, Ref, Chip, EtiquetaSeccion, Texto, TextoEnlazado, OperacionEnlace],
   templateUrl: './escenario.html',
+  styleUrl: './escenario.scss',
 })
 export class EscenarioFicha {
   readonly escenario = input.required<Escenario>();

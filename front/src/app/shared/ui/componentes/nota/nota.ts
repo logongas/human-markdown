@@ -4,5 +4,6 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'mlt-nota',
   templateUrl: './nota.html',
+  styleUrl: './nota.scss',
 })
 export class Nota {}

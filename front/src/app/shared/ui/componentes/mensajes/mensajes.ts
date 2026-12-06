@@ -4,6 +4,7 @@ import { Component, input } from '@angular/core';
 @Component({
   selector: 'mlt-mensajes',
   templateUrl: './mensajes.html',
+  styleUrl: './mensajes.scss',
 })
 export class Mensajes {
   readonly mensajes = input<string[]>([]);

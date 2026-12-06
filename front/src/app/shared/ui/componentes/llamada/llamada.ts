@@ -8,6 +8,7 @@ import { Tono } from '../../tono';
   selector: 'mlt-llamada',
   imports: [NgTemplateOutlet],
   templateUrl: './llamada.html',
+  styleUrl: './llamada.scss',
 })
 export class Llamada {
   readonly tono = input<Tono>('neutro');

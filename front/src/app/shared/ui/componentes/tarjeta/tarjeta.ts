@@ -9,6 +9,7 @@ import { Tono } from '../../tono';
   selector: 'mlt-tarjeta',
   imports: [MatCard, MatCardContent, MatIcon],
   templateUrl: './tarjeta.html',
+  styleUrls: ['./tarjeta.scss', './tarjeta-cabecera.scss'],
   host: {
     '[attr.role]': 'pulsable() ? "button" : null',
     '[attr.tabindex]': 'pulsable() ? 0 : null',

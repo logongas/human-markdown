@@ -12,7 +12,7 @@
         [titulo]="d.nombre"
         [sub]="d.sub"
         [enlace]="rutaDeDiagrama('entidades', d.nombre)"
-        [ask]="'diagrama ' + d.nombre"
+        [ask]="'diagrama «' + d.nombre + '»'"
       >
         <mlt-revision-progreso progreso [claves]="clavesDeDiagrama('entidades', d)" />
       </mlt-vista-partida-item>

@@ -6,6 +6,7 @@ export type EstadoCheck = 'no' | 'ok' | 'cambio';
 @Component({
   selector: 'mlt-check',
   templateUrl: './check.html',
+  styleUrl: './check.scss',
 })
 export class Check {
   readonly estado = input<EstadoCheck>('no');

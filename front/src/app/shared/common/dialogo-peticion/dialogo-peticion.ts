@@ -10,7 +10,6 @@ import { Chip } from '../../ui/componentes/chip/chip';
 import { Dialogo } from '../../ui/componentes/dialogo/dialogo';
 import { EtiquetaSeccion } from '../../ui/componentes/etiqueta-seccion/etiqueta-seccion';
 import { Mensajes } from '../../ui/componentes/mensajes/mensajes';
-import { Tarjeta } from '../../ui/componentes/tarjeta/tarjeta';
 
 export interface DatosDialogoPeticion {
   /** Los trozos de «sobre qué» va la petición (vista, pieza…), como los calcula `contextoDe`. */
@@ -19,8 +18,9 @@ export interface DatosDialogoPeticion {
 
 /** Pide un cambio al agente: enseña sobre qué, recoge el texto y lo envía; si falla se queda abierto con el error. Se abre con DialogoPeticionService.open(). */
 @Component({
-  imports: [Dialogo, MatButton, MatDialogClose, CampoEdicion, Chip, EtiquetaSeccion, Mensajes, Tarjeta],
+  imports: [Dialogo, MatButton, MatDialogClose, CampoEdicion, Chip, EtiquetaSeccion, Mensajes],
   templateUrl: './dialogo-peticion.html',
+  styleUrl: './dialogo-peticion.scss',
 })
 export class DialogoPeticion {
   protected readonly datos = inject<DatosDialogoPeticion>(MAT_DIALOG_DATA);

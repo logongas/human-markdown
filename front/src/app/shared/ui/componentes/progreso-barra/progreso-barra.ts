@@ -6,6 +6,7 @@ import { colorProgreso } from '../../progreso-color';
 @Component({
   selector: 'mlt-progreso-barra',
   templateUrl: './progreso-barra.html',
+  styleUrl: './progreso-barra.scss',
 })
 export class ProgresoBarra {
   readonly valor = input.required<number>();

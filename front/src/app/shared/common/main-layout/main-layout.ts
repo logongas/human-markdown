@@ -18,6 +18,7 @@ import { Robot } from '../robot/robot';
   selector: 'mlt-main-layout',
   imports: [MatSidenavContainer, MatSidenav, MatSidenavContent, RouterOutlet, Recurso, Cabecera, MenuLateral, Pie, Robot],
   templateUrl: './main-layout.html',
+  styleUrl: './main-layout.scss',
 })
 export class MainLayout {
   protected readonly spec = inject(SpecService);

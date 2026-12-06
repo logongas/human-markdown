@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, forwardRef, input } from '@angular/core';
 
 import { Componente } from '../../../../core/spec/modelo';
 import { TextoEnlazado } from '../../../referencia/componentes/texto-enlazado/texto-enlazado';
@@ -9,8 +9,9 @@ const ALTO_UNIDAD = 22;
 /** Un componente del boceto de una pantalla (botón, campo, tabla…), dibujado según su tipo. */
 @Component({
   selector: 'mlt-wireframe-componente',
-  imports: [TextoEnlazado],
+  imports: [forwardRef(() => TextoEnlazado)],
   templateUrl: './wireframe-componente.html',
+  styleUrls: ['./wireframe-componente.scss', './wireframe-componente-datos.scss', './wireframe-componente-cola.scss'],
 })
 export class WireframeComponente {
   readonly componente = input.required<Componente>();

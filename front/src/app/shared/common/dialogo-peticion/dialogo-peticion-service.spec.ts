@@ -31,7 +31,7 @@ describe('DialogoPeticionService', () => {
     expect(open).toHaveBeenCalledTimes(1);
     const [componente, config] = open.mock.calls[0];
     expect(componente).toBe(DialogoPeticion);
-    expect(config).toEqual({ data: { contexto }, width: '560px', maxWidth: '94vw', ariaLabel: 'Pedir', autoFocus: 'dialog' });
+    expect(config).toEqual({ data: { contexto }, width: '560px', maxWidth: '94vw', ariaLabel: 'Pedir', autoFocus: '.c-campo-edicion__area' });
   });
 
   it('usa el width y el maxWidth de la configuración si se dan', () => {

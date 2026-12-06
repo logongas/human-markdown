@@ -44,6 +44,17 @@ describe('ProgresoTotal', () => {
     expect(raiz(fixture).querySelector('.c-progreso-total__falta mlt-nota')!.textContent!.trim()).toBe('de 10 piezas por revisar');
   });
 
+  it('pinta bajo la barra la leyenda de los tres colores', async () => {
+    const fixture = await crear();
+    const items = Array.from(raiz(fixture).querySelectorAll('.c-progreso-total__leyenda .c-progreso-total__leyenda-item'));
+    expect(items.map((i) => i.textContent!.trim())).toEqual(['revisado', 'cambió desde que lo revisaste', 'sin revisar']);
+    expect(items.map((i) => i.querySelector('mlt-punto .c-punto')!.className)).toEqual([
+      expect.stringContaining('c-punto--exito'),
+      expect.stringContaining('c-punto--aviso'),
+      expect.stringContaining('c-punto--neutro'),
+    ]);
+  });
+
   it('pinta la barra con lo revisado sobre el total', async () => {
     const fixture = await crear();
     const barra = raiz(fixture).querySelector('[role="progressbar"]')!;

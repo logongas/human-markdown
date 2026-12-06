@@ -6,6 +6,7 @@ import { MatTabsModule } from '@angular/material/tabs';
   selector: 'mlt-pestanas',
   imports: [MatTabsModule],
   templateUrl: './pestanas.html',
+  styleUrl: './pestanas.scss',
 })
 export class Pestanas {
   readonly pestanas = input.required<{ id: string; titulo: string; contador?: number }[]>();

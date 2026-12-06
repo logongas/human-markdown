@@ -6,6 +6,7 @@ import { Tono } from '../../tono';
 @Component({
   selector: 'mlt-contador',
   templateUrl: './contador.html',
+  styleUrl: './contador.scss',
 })
 export class Contador {
   readonly valor = input.required<string | number>();

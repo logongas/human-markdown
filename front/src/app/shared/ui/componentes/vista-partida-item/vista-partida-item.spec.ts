@@ -82,4 +82,16 @@ describe('VistaPartidaItem', () => {
     expect(panel?.querySelector('.panel')?.textContent).toBe('Panel');
     expect(lista?.querySelector('.panel')).toBeNull();
   });
+
+  it('el DOM va en orden: contenido proyectado por defecto, título, [progreso] y sub', async () => {
+    const { items } = await crear();
+    const [a] = items();
+    const orden = ['.extra', '.c-vista-partida-item__titulo', '.prog', '.c-vista-partida-item__sub'].map((s) => a.querySelector(s)!);
+    expect(orden.every((e) => e !== null)).toBe(true);
+    for (let i = 0; i < orden.length - 1; i++) {
+      expect(orden[i].compareDocumentPosition(orden[i + 1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+    // Todos son hijos directos del enlace.
+    expect(orden.every((e) => e.parentElement === a)).toBe(true);
+  });
 });

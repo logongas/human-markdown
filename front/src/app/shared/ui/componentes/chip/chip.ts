@@ -10,14 +10,17 @@ import { Tono } from '../../tono';
   selector: 'mlt-chip',
   imports: [NgTemplateOutlet, RouterLink, MatIcon],
   templateUrl: './chip.html',
+  styleUrls: ['./chip.scss', './chip-complemento.scss'],
 })
 export class Chip {
   readonly tono = input<Tono>('neutro');
   readonly mono = input(false, { transform: booleanAttribute });
   readonly forma = input<'rectangulo' | 'pildora'>('rectangulo');
-  readonly tamano = input<'normal' | 'pequeno'>('normal');
+  readonly tamano = input<'normal' | 'pequeno' | 'grande'>('normal');
   /** Para usarlo sobre un fondo oscuro o activo. */
   readonly invertido = input(false, { transform: booleanAttribute });
+  /** Fondo blanco con el borde en el color fuerte del tono (p. ej. el estado de un diagrama). */
+  readonly contorno = input(false, { transform: booleanAttribute });
   readonly tachado = input(false, { transform: booleanAttribute });
   /** Nombre del icono que va al final (p. ej. `arrow_forward`). */
   readonly iconoFinal = input<string>();
@@ -34,6 +37,8 @@ export class Chip {
     'c-chip--mono': this.mono(),
     'c-chip--pildora': this.forma() === 'pildora',
     'c-chip--pequeno': this.tamano() === 'pequeno',
+    'c-chip--grande': this.tamano() === 'grande',
+    'c-chip--contorno': this.contorno(),
     'c-chip--invertido': this.invertido(),
     'c-chip--tachado': this.tachado(),
   }));

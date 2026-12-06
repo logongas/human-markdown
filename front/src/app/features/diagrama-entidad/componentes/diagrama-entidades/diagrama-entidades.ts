@@ -15,6 +15,7 @@ import { aristasDeEntidades } from './aristas-entidades';
   selector: 'mlt-diagrama-entidades',
   imports: [Diagrama, Aviso, Punto, RevisionProgreso],
   templateUrl: './diagrama-entidades.html',
+  styleUrls: ['./diagrama-entidades.scss', './diagrama-entidades-campos.scss'],
 })
 export class DiagramaEntidades {
   protected readonly spec = inject(SpecService);

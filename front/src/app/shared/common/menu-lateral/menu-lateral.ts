@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
-import { MatListItem, MatNavList } from '@angular/material/list';
+import { MatListItem, MatListItemIcon, MatListItemMeta, MatListItemTitle, MatNavList } from '@angular/material/list';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { clavesDeVista, IdVista } from '../../../core/revision/claves-vista';
@@ -11,8 +11,9 @@ import { OPCIONES_MENU } from './opciones-menu';
 
 @Component({
   selector: 'mlt-menu-lateral',
-  imports: [MatNavList, MatListItem, MatIcon, RouterLink, RouterLinkActive, RevisionProgreso],
+  imports: [MatNavList, MatListItem, MatListItemIcon, MatListItemTitle, MatListItemMeta, MatIcon, RouterLink, RouterLinkActive, RevisionProgreso],
   templateUrl: './menu-lateral.html',
+  styleUrls: ['./menu-lateral.scss', './menu-lateral-detalle.scss'],
 })
 export class MenuLateral {
   private readonly spec = inject(SpecService);

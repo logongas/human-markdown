@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, output } from '@angular/core';
+import { Component, computed, forwardRef, inject, input, output } from '@angular/core';
 
 import { propietarioDeRegla } from '../../../../core/spec/modelo';
 import { rutaDeReferencia } from '../../../../core/spec/enlaces';
@@ -16,8 +16,17 @@ import { TextoEnlazado } from '../texto-enlazado/texto-enlazado';
 /** Ficha emergente de una referencia (`R-01`, `VAL-04`, `CU-02`…): su contenido según el tipo y el botón «Ir a…». */
 @Component({
   selector: 'mlt-ref-popover',
-  imports: [Aviso, Chip, EtiquetaSeccion, Texto, Wireframe, Ref, TextoEnlazado],
+  imports: [
+    Aviso,
+    Chip,
+    EtiquetaSeccion,
+    Texto,
+    forwardRef(() => Wireframe),
+    forwardRef(() => Ref),
+    forwardRef(() => TextoEnlazado),
+  ],
   templateUrl: './ref-popover.html',
+  styleUrl: './ref-popover.scss',
 })
 export class RefPopover {
   private readonly spec = inject(SpecService);

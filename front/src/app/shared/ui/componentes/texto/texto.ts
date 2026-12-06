@@ -4,6 +4,7 @@ import { booleanAttribute, Component, input } from '@angular/core';
 @Component({
   selector: 'mlt-texto',
   templateUrl: './texto.html',
+  styleUrl: './texto.scss',
 })
 export class Texto {
   readonly destacado = input(false, { transform: booleanAttribute });

@@ -18,7 +18,7 @@ export class DialogoPeticionService {
       width: configuracion.width ?? '560px',
       maxWidth: configuracion.maxWidth ?? '94vw',
       ariaLabel: configuracion.titulo,
-      autoFocus: 'dialog',
+      autoFocus: '.c-campo-edicion__area', // el foco inicial va a la caja de texto de «¿Qué quieres cambiar?» y no al contenedor del diálogo
     });
     return firstValueFrom(referencia.afterClosed());
   }

@@ -17,6 +17,7 @@ import { TextoEnlazado } from '../../../referencia/componentes/texto-enlazado/te
   selector: 'mlt-pendiente-item',
   imports: [MatButton, Check, CampoEdicion, Mensajes, Nota, Ref, TextoEnlazado],
   templateUrl: './pendiente-item.html',
+  styleUrl: './pendiente-item.scss',
 })
 export class PendienteItem {
   private readonly pendientes = inject(PendienteService);

@@ -31,11 +31,12 @@ $fuentes: (
 // La usa mat.theme en styles.scss
 $familia-sans: map.get($fuentes, 'sans-serif');
 
-$font-sizes: (10px, 12px, 14px, 16px, 18px, 20px, 22px, 24px, 26px, 28px, 30px);
+// Escalas de espacio (margin, padding y gap) y de letra: los pasos son finos al principio (donde 2 px se nota) y cada vez más grandes (donde no)
+$font-sizes: (10px, 11px, 12px, 13px, 14px, 16px, 18px, 20px, 24px, 28px, 32px);
 $font-weights: ('normal': 400, 'medium': 500, 'semibold': 600, 'bold': 700, 'black': 800);
 $line-heights: ('tight': 1.2, 'normal': 1.45, 'relaxed': 1.6);
-$margins: (0px, 4px, 8px, 12px, 16px, 20px, 24px, 28px, 32px, 36px, 40px);
-$paddings: (0px, 4px, 8px, 12px, 16px, 20px, 24px, 28px, 32px, 36px, 40px);
+$margins: (0px, 2px, 4px, 6px, 8px, 10px, 12px, 16px, 20px, 24px, 32px, 40px, 48px, 64px);
+$paddings: (0px, 2px, 4px, 6px, 8px, 10px, 12px, 16px, 20px, 24px, 32px, 40px, 48px, 64px);
 $border-radius: (1px, 2px, 4px, 6px, 8px, 12px, 16px, 999px);
 $border-widths: ('ninguno': 0px, 'fino': 1px, 'medio': 2px, 'grueso': 4px);
 $box-shadows: (
@@ -46,6 +47,41 @@ $box-shadows: (
   5: 0 24px 80px rgba(15, 20, 35, .35)
 );
 $widths: (0px, 1px, 4px, 8px, 12px, 16px, 20px, 24px, 28px, 32px, 36px, 40px);
+
+// Capas (z-index): lo que se arrastra, el botón fijo (bajo el fondo del diálogo de Material, que es 1000) y el robot (sobre él)
+$z-indexes: ('arrastre': 5, 'fijo': 900, 'robot': 1100);
+// Transiciones de los efectos de interacción (hover, foco, selección)
+$transiciones: ('rapida': 120ms ease, 'normal': 200ms ease);
+// Opacidades: tinte casi invisible, apagado, medio fuera de foco y deshabilitado
+$opacidades: ('fantasma': .12, 'apagado': .25, 'fuera': .55, 'deshabilitado': .45);
+// Tamaños de icono, de menor a mayor
+$icon-sizes: (14px, 16px, 18px, 20px, 24px);
+// Separación entre letras
+$letter-spacings: ('normal': 0, 'medio': .03em, 'ancho': .05em);
+// Anchos de las piezas de layout: menú lateral, lista de una vista partida, página, popover, cajas de los diagramas y columnas de la rejilla
+$anchos: (
+  'menu': 232px,
+  'lista': 240px,
+  'pagina': 1100px,
+  'popover': 360px,
+  'caja-diagrama': 210px,
+  'caja-diagrama-ancha': 320px,
+  'rejilla-estrecha': 180px,
+  'rejilla-normal': 260px,
+  'rejilla-ancha': 360px
+);
+
+// Tonos: tono -> rol -> color de $colores-semanticos o de $colores (nombre-índice). Roles: texto (legible sobre fondo),
+// fondo (tinte suave), borde, fuerte (color sólido: relleno, punto, barra lateral) y sobre-fuerte (texto sobre fuerte).
+// En aviso la franja fuerte es aviso-3 y no aviso-4: con blanco encima aviso-4 solo da 2.9:1 y aviso-3 da 4.9:1.
+$tonos: (
+  'neutro': ('texto': 'pizarra-4', 'fondo': 'pizarra-9', 'borde': 'pizarra-8', 'fuerte': 'pizarra-5', 'sobre-fuerte': 'blanco-9'),
+  'acento': ('texto': 'principal-4', 'fondo': 'principal-9', 'borde': 'principal-7', 'fuerte': 'principal-4', 'sobre-fuerte': 'blanco-9'),
+  'peligro': ('texto': 'peligroso-3', 'fondo': 'peligroso-9', 'borde': 'peligroso-8', 'fuerte': 'peligroso-4', 'sobre-fuerte': 'blanco-9'),
+  'exito': ('texto': 'correcto-2', 'fondo': 'correcto-9', 'borde': 'correcto-8', 'fuerte': 'correcto-3', 'sobre-fuerte': 'blanco-9'),
+  'aviso': ('texto': 'aviso-3', 'fondo': 'aviso-9', 'borde': 'aviso-6', 'fuerte': 'aviso-3', 'sobre-fuerte': 'blanco-9'),
+  'oscuro': ('texto': 'blanco-9', 'fondo': 'pizarra-2', 'borde': 'pizarra-2', 'fuerte': 'pizarra-2', 'sobre-fuerte': 'blanco-9')
+);
 
 $breakpoints: (
   'tablet': 576px,

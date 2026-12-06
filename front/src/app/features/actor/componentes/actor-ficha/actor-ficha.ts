@@ -29,6 +29,7 @@ interface FilaActor {
   selector: 'mlt-actor-ficha',
   imports: [Nota, Ref, RevisionCheck, Tarjeta, TextoEnlazado, Titulo],
   templateUrl: './actor-ficha.html',
+  styleUrl: './actor-ficha.scss',
 })
 export class ActorFicha {
   private readonly spec = inject(SpecService);

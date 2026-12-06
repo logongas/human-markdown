@@ -19,6 +19,7 @@ export type PestanaCaso = 'flujo' | 'escenarios';
   selector: 'mlt-caso-pane',
   imports: [Tarjeta, Pestanas, RevisionCheck, Ref, Titulo, Nota, CasoArbol, EscenarioFicha],
   templateUrl: './caso-pane.html',
+  styleUrl: './caso-pane.scss',
   host: {
     '[attr.id]': 'caso().id',
     '[attr.data-ask]': 'ask()',

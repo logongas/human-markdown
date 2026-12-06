@@ -262,3 +262,62 @@ describe('Ref · popover', () => {
     expect(panel()).toBeNull();
   });
 });
+
+describe('Ref · ciclo de imports resuelto con forwardRef', () => {
+  const json: SpecJson = {
+    formato: 'human-spec/spec@1',
+    meta: { proyecto: 'Banco', modulo: 'Cuentas' },
+    titulo: 'Cuentas',
+    resumen: '',
+    problema: '',
+    actores: [],
+    requisitos: [{ id: 'R-01', texto: 'El cliente transfiere dinero respetando RES-01.', prioridad: 'imprescindible' }],
+    datos: { entidades: [] },
+    casosUso: [],
+    pantallas: { lista: [{ id: 'P-01', nombre: 'Mis cuentas', filas: [[[{ tipo: 'titulo', textos: ['Mis cuentas'] }]]] }] },
+  };
+  const m = new Especificacion(json);
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Ref],
+      providers: [provideRouter([]), { provide: SpecService, useValue: { m, modelo: () => m } }],
+    }).compileComponents();
+  });
+
+  async function crear(id: string) {
+    const fixture = TestBed.createComponent(Ref);
+    fixture.componentRef.setInput('id', id);
+    await fixture.whenStable();
+    return fixture;
+  }
+
+  /** El contenedor del overlay solo existe tras abrir algo por primera vez. */
+  const overlay = () => document.body.querySelector('.cdk-overlay-container') ?? document.createElement('div');
+
+  it('mlt-ref se crea y su ficha (mlt-ref-popover) no se carga hasta pulsar', async () => {
+    const fixture = await crear('R-01');
+    expect(fixture.componentInstance).toBeTruthy();
+    expect(overlay().querySelector('mlt-ref-popover')).toBeNull();
+    fixture.nativeElement.querySelector('button').click();
+    await fixture.whenStable();
+    expect(overlay().querySelector('mlt-ref-popover')).not.toBeNull();
+  });
+
+  it('la ficha crea el texto enlazado con sus referencias anidadas (mlt-texto-enlazado → mlt-ref)', async () => {
+    const fixture = await crear('R-01');
+    fixture.nativeElement.querySelector('button').click();
+    await fixture.whenStable();
+    expect(overlay().querySelector('mlt-texto-enlazado')).not.toBeNull();
+    expect(overlay().querySelector('mlt-texto-enlazado mlt-ref [data-ref="RES-01"]')).not.toBeNull();
+  });
+
+  it('la ficha de una pantalla crea el wireframe y sus componentes (mlt-wireframe → mlt-wireframe-componente)', async () => {
+    const fixture = await crear('P-01');
+    fixture.nativeElement.querySelector('button').click();
+    await fixture.whenStable();
+    const wf = overlay().querySelector('mlt-wireframe');
+    expect(wf).not.toBeNull();
+    expect(wf!.querySelector('mlt-wireframe-componente')).not.toBeNull();
+  });
+});

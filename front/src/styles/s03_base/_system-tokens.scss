@@ -58,4 +58,35 @@
   @for $i from 0 through list.length(u.$widths) - 1 {
     --mlt-sys-width-#{$i}: #{list.nth(u.$widths, $i + 1)};
   }
+
+  @each $nombre, $valor in u.$z-indexes {
+    --mlt-sys-z-index-#{$nombre}: #{$valor};
+  }
+
+  @each $nombre, $valor in u.$transiciones {
+    --mlt-sys-transicion-#{$nombre}: #{$valor};
+  }
+
+  @each $nombre, $valor in u.$opacidades {
+    --mlt-sys-opacity-#{$nombre}: #{$valor};
+  }
+
+  @for $i from 1 through list.length(u.$icon-sizes) {
+    --mlt-sys-icon-size-#{$i}: #{list.nth(u.$icon-sizes, $i)};
+  }
+
+  @each $nombre, $valor in u.$letter-spacings {
+    --mlt-sys-letter-spacing-#{$nombre}: #{$valor};
+  }
+
+  @each $nombre, $valor in u.$anchos {
+    --mlt-sys-ancho-#{$nombre}: #{$valor};
+  }
+
+  // Cada rol de cada tono apunta a un color del sistema
+  @each $tono, $roles in u.$tonos {
+    @each $rol, $color in $roles {
+      --mlt-sys-tono-#{$tono}-#{$rol}: var(--mlt-sys-color-#{$color});
+    }
+  }
 }

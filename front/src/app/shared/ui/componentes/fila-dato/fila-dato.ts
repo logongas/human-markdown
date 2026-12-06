@@ -4,6 +4,7 @@ import { booleanAttribute, Component, computed, input } from '@angular/core';
 @Component({
   selector: 'mlt-fila-dato',
   templateUrl: './fila-dato.html',
+  styleUrl: './fila-dato.scss',
 })
 export class FilaDato {
   readonly etiqueta = input.required<string>();

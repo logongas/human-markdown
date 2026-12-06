@@ -1,13 +1,13 @@
-<div class="c-ref-popover l-flex l-flex--direction-column l-flex--gap-2">
-  <div class="c-ref-popover__cabecera l-flex l-flex--direction-column l-flex--gap-1">
-    <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-1">
+<div class="c-ref-popover l-flex l-flex--direction-column l-flex--gap-4">
+  <div class="c-ref-popover__cabecera l-flex l-flex--direction-column l-flex--gap-2">
+    <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-2">
       <mlt-ref [id]="id()" />
       @if (existe()) {
         <small class="c-ref-popover__tipo">{{ nombreTipo() }}@if (esRegla() && propietario()) { · {{ propietario() }} }</small>
       }
     </div>
     @if (regla(); as r) {
-      <mlt-texto [destacado]="true">
+      <mlt-texto class="c-ref-popover__titulo" [destacado]="true">
         @if (r.tipo === 'CC') {
           {{ r.campo }}
         } @else {
@@ -15,11 +15,11 @@
         }
       </mlt-texto>
     } @else if (caso(); as c) {
-      <mlt-texto [destacado]="true">{{ c.nombre }}</mlt-texto>
+      <mlt-texto class="c-ref-popover__titulo" [destacado]="true">{{ c.nombre }}</mlt-texto>
     } @else if (escenario(); as e) {
-      <mlt-texto [destacado]="true">{{ e.nombre }}</mlt-texto>
+      <mlt-texto class="c-ref-popover__titulo" [destacado]="true">{{ e.nombre }}</mlt-texto>
     } @else if (pantalla(); as p) {
-      <mlt-texto [destacado]="true">{{ p.nombre }}</mlt-texto>
+      <mlt-texto class="c-ref-popover__titulo" [destacado]="true">{{ p.nombre }}</mlt-texto>
     }
   </div>
 
@@ -28,12 +28,12 @@
   } @else {
     @if (requisito(); as r) {
       <mlt-texto><mlt-texto-enlazado [texto]="r.texto" /></mlt-texto>
-      <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-1">
+      <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-2">
         <mlt-etiqueta-seccion [como]="'p'">Prioridad:</mlt-etiqueta-seccion>
         <mlt-chip [tono]="tonoPrioridad()">{{ r.prioridad }}</mlt-chip>
       </div>
       @if (cubren().length) {
-        <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-1">
+        <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-2">
           <mlt-etiqueta-seccion [como]="'p'">Lo cubren:</mlt-etiqueta-seccion>
           @for (c of cubren(); track c) {
             <mlt-ref [id]="c" />
@@ -64,7 +64,7 @@
         </ul>
       }
       @if (r.tipo !== 'CC' && escenariosDeRegla().length) {
-        <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-1">
+        <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-2">
           <mlt-etiqueta-seccion [como]="'p'">Escenarios:</mlt-etiqueta-seccion>
           @for (e of escenariosDeRegla(); track e) {
             <mlt-ref [id]="e" />
@@ -78,7 +78,7 @@
         }
       </ol>
       @if (escenariosDeCaso().length) {
-        <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-1">
+        <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-2">
           <mlt-etiqueta-seccion [como]="'p'">Escenarios:</mlt-etiqueta-seccion>
           @for (e of escenariosDeCaso(); track e) {
             <mlt-ref [id]="e" />
@@ -86,7 +86,7 @@
         </div>
       }
     } @else if (escenario(); as e) {
-      <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-1">
+      <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-2">
         <mlt-ref [id]="e.caso" />
         <small class="c-ref-popover__tipo">{{ e.tipoEsc }}</small>
       </div>
@@ -105,7 +105,7 @@
         </ul>
       </div>
       @if (e.prueba.length) {
-        <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-1">
+        <div class="l-flex l-flex--wrap l-flex--align-items-baseline l-flex--gap-2">
           <mlt-etiqueta-seccion [como]="'p'">Prueba:</mlt-etiqueta-seccion>
           @for (r of e.prueba; track r) {
             <mlt-ref [id]="r" />
@@ -114,7 +114,9 @@
       }
     } @else if (pantalla(); as p) {
       @if (p.filas.length) {
-        <mlt-wireframe [pantalla]="p" [mini]="true" />
+        <div class="c-ref-popover__boceto">
+          <mlt-wireframe class="c-ref-popover__pantalla" [pantalla]="p" [mini]="true" />
+        </div>
       }
     } @else if (pendiente(); as s) {
       <mlt-texto><mlt-texto-enlazado [texto]="s.texto" /></mlt-texto>
@@ -122,7 +124,7 @@
 
     @if (ruta(); as destino) {
       <div>
-        <mlt-chip [enlace]="destino" [tono]="'acento'" [iconoFinal]="'arrow_forward'" (click)="ir.emit()">Ir a {{ id() }}</mlt-chip>
+        <mlt-chip class="c-ref-popover__ir" [enlace]="destino" [tono]="'acento'" [iconoFinal]="'arrow_forward'" (click)="ir.emit()">Ir a {{ id() }}</mlt-chip>
       </div>
     }
   }

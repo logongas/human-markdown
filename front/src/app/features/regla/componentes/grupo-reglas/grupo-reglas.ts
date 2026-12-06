@@ -19,6 +19,7 @@ const CABECERAS: Record<TipoGrupo, { titulo: string; nota: string; tono: Tono }>
   selector: 'mlt-grupo-reglas',
   imports: [EtiquetaSeccion, ReglaFila],
   templateUrl: './grupo-reglas.html',
+  styleUrl: './grupo-reglas.scss',
 })
 export class GrupoReglas {
   readonly tipo = input.required<TipoGrupo>();

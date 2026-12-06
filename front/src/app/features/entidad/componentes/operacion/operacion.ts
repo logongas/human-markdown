@@ -14,6 +14,7 @@ import { GrupoReglas } from '../../../regla/componentes/grupo-reglas/grupo-regla
   selector: 'mlt-operacion',
   imports: [Chip, GrupoReglas, Nota, Ref, RevisionCheck, Tarjeta, TextoEnlazado],
   templateUrl: './operacion.html',
+  styleUrl: './operacion.scss',
 })
 export class OperacionFicha {
   readonly operacion = input.required<Operacion>();

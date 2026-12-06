@@ -6,6 +6,7 @@ import { Tono } from '../../tono';
 @Component({
   selector: 'mlt-punto',
   templateUrl: './punto.html',
+  styleUrl: './punto.scss',
 })
 export class Punto {
   readonly tono = input<Tono>('neutro');

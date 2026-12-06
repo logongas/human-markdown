@@ -12,6 +12,7 @@
   [class.c-diagrama--arrastrable]="draggable()"
   [class.c-diagrama--arrastrando]="arrastrando() !== null"
   [class.c-diagrama--foco]="seleccionado() !== null"
+  [class.c-diagrama--etiquetas-al-resaltar]="etiquetasAlResaltar()"
   [attr.data-ask]="ask()"
 >
   <div
@@ -29,11 +30,24 @@
           viewBox="0 0 10 10"
           refX="9"
           refY="5"
-          markerWidth="7"
-          markerHeight="7"
+          markerUnits="userSpaceOnUse"
+          markerWidth="11"
+          markerHeight="11"
           orient="auto-start-reverse"
         >
           <path class="c-diagrama__flecha" d="M0,0 L10,5 L0,10 z" />
+        </marker>
+        <marker
+          [attr.id]="idMarcador + '-on'"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerUnits="userSpaceOnUse"
+          markerWidth="11"
+          markerHeight="11"
+          orient="auto-start-reverse"
+        >
+          <path class="c-diagrama__flecha c-diagrama__flecha--on" d="M0,0 L10,5 L0,10 z" />
         </marker>
       </defs>
       @for (vista of vistaRutas(); track vista.ruta.indice) {
@@ -47,8 +61,8 @@
         >
           <path
             [attr.d]="vista.ruta.d"
-            [attr.marker-end]="vista.markerEnd"
-            [attr.marker-start]="vista.markerStart"
+            [attr.marker-end]="vista.markerEnd && vista.on ? 'url(#' + idMarcador + '-on)' : vista.markerEnd"
+            [attr.marker-start]="vista.markerStart && vista.on ? 'url(#' + idMarcador + '-on)' : vista.markerStart"
           />
         </g>
       }

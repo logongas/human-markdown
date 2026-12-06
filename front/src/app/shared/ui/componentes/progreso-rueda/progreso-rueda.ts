@@ -6,6 +6,7 @@ import { colorProgreso } from '../../progreso-color';
 @Component({
   selector: 'mlt-progreso-rueda',
   templateUrl: './progreso-rueda.html',
+  styleUrl: './progreso-rueda.scss',
 })
 export class ProgresoRueda {
   readonly valor = input.required<number>();

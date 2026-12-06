@@ -99,7 +99,7 @@ describe('DialogoPeticion', () => {
 
   it('la vista previa tiene «…» sin texto y cambia al escribir', async () => {
     const fixture = await crear();
-    raiz(fixture).querySelector<HTMLButtonElement>('mlt-tarjeta .c-tarjeta__plegar')!.click();
+    raiz(fixture).querySelector<HTMLDetailsElement>('details.c-dialogo-peticion__vista')!.open = true;
     await fixture.whenStable();
     expect(raiz(fixture).querySelector('pre')!.textContent).toBe('MENSAJE vista «Pendiente» > supuesto S-01 | …');
     await escribir(fixture, area(fixture), 'Hola');
@@ -109,7 +109,9 @@ describe('DialogoPeticion', () => {
 
   it('la vista previa empieza plegada', async () => {
     const fixture = await crear();
-    expect(raiz(fixture).querySelector('pre')).toBeNull();
+    const detalles = raiz(fixture).querySelector<HTMLDetailsElement>('details.c-dialogo-peticion__vista')!;
+    expect(detalles.open).toBe(false);
+    expect(detalles.querySelector('summary')!.textContent!.trim()).toBe('Ver el texto que se enviará');
   });
 
   it('con éxito envía contexto y texto y cierra el diálogo con la respuesta', async () => {
@@ -180,6 +182,22 @@ describe('DialogoPeticion', () => {
     resolver({});
     await asentar(fixture);
     expect(close).toHaveBeenCalledWith({});
+  });
+
+  it('Cancelar es un botón de Material outlined y Enviar uno relleno (filled)', async () => {
+    const fixture = await crear();
+    expect(botonCancelar(fixture).hasAttribute('matButton')).toBe(true);
+    expect(botonCancelar(fixture).classList).toContain('mat-mdc-outlined-button');
+    expect(botonCancelar(fixture).classList).not.toContain('mat-mdc-unelevated-button');
+    expect(botonEnviar(fixture).classList).toContain('mat-mdc-unelevated-button');
+    expect(botonEnviar(fixture).classList).not.toContain('mat-mdc-outlined-button');
+  });
+
+  it('los chips del contexto van separados por un › con su clase y oculto a los lectores', async () => {
+    const fixture = await crear();
+    const sep = raiz(fixture).querySelector('.c-dialogo-peticion__separador')!;
+    expect(sep.textContent!.trim()).toBe('›');
+    expect(sep.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('Cancelar es un botón de cierre que no envía nada', async () => {

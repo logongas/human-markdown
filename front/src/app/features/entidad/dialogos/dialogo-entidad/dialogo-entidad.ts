@@ -15,6 +15,7 @@ export interface DatosDialogoEntidad {
 @Component({
   imports: [Dialogo, FichaEntidad],
   templateUrl: './dialogo-entidad.html',
+  styleUrl: './dialogo-entidad.scss',
 })
 export class DialogoEntidad {
   protected readonly datos = inject<DatosDialogoEntidad>(MAT_DIALOG_DATA);

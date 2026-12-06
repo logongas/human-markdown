@@ -8,6 +8,7 @@ import { RevisionCheck } from '../revision-check/revision-check';
   selector: 'mlt-cabecera-panel',
   imports: [RevisionCheck, Titulo],
   templateUrl: './cabecera-panel.html',
+  styleUrl: './cabecera-panel.scss',
   host: { '[attr.data-ask]': 'ask()' },
 })
 export class CabeceraPanel {

@@ -17,7 +17,7 @@
       </mlt-vista-partida-item>
     }
     @let grupo = resolucion().grupo;
-    <div class="l-flex l-flex--direction-column l-flex--gap-2" [attr.data-ask]="'requisitos: ' + grupo.nombre.toLowerCase()">
+    <div class="l-flex l-flex--direction-column l-flex--gap-4" [attr.data-ask]="'requisitos: ' + grupo.nombre.toLowerCase()">
       <mlt-cabecera-panel [titulo]="grupo.nombre">
         @if (grupo.clave === 'imprescindible') {
           @if (sinCubrir() > 0) {

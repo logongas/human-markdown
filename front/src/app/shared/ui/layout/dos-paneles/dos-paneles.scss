@@ -5,9 +5,9 @@
 :host {
   // Tokens de diseño
   --dos-paneles-columnas: 5fr 6fr;
-  --dos-paneles-gap-normal: var(--mlt-sys-margin-5);
-  --dos-paneles-gap-estrecha: var(--mlt-sys-margin-3);
-  --dos-paneles-area-gap: var(--mlt-sys-margin-3);
+  --dos-paneles-gap-normal: var(--mlt-sys-margin-8);
+  --dos-paneles-gap-estrecha: var(--mlt-sys-margin-6);
+  --dos-paneles-area-gap: var(--mlt-sys-margin-6);
 
   // Estado privado
   --dos-paneles-privateState-gap: var(--dos-paneles-gap-normal);

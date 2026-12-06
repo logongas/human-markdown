@@ -1,4 +1,4 @@
-<nav mat-tab-nav-bar class="c-pestanas" [tabPanel]="panel">
+<nav mat-tab-nav-bar class="c-pestanas" [mat-stretch-tabs]="false" [tabPanel]="panel">
   @for (pestana of pestanas(); track pestana.id) {
     <a mat-tab-link
        [active]="pestana.id === activa()"

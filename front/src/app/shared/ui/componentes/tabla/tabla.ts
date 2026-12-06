@@ -9,6 +9,7 @@ import { Columna } from '../columna/columna';
   selector: 'mlt-tabla',
   imports: [NgTemplateOutlet, MatCard, MatCardContent, MatTableModule],
   templateUrl: './tabla.html',
+  styleUrl: './tabla.scss',
 })
 export class Tabla<T = unknown> {
   readonly datos = input.required<readonly T[]>();

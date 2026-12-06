@@ -21,6 +21,7 @@ export function textoProgreso(cuenta: Cuenta): string {
   selector: 'mlt-progreso-grupo',
   imports: [RouterLink, Tarjeta, Rejilla, ProgresoRueda, Nota, Chip],
   templateUrl: './progreso-grupo.html',
+  styleUrl: './progreso-grupo.scss',
 })
 export class ProgresoGrupo {
   readonly grupo = input.required<GrupoContado>();

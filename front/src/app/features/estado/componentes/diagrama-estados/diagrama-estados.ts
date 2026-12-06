@@ -20,6 +20,7 @@ import { FIN, grafoDeEstados, INICIO, partirEtiqueta } from './grafo-estados';
   selector: 'mlt-diagrama-estados',
   imports: [Diagrama, Chip, Punto, Nota, Aviso, TextoEnlazado],
   templateUrl: './diagrama-estados.html',
+  styleUrl: './diagrama-estados.scss',
 })
 export class DiagramaEstados {
   private readonly spec = inject(SpecService);

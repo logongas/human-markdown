@@ -2,7 +2,7 @@
 :host {
   // Tokens de diseño
   // Por encima de los diálogos de Material (z-index 1000): el robot sale también dentro de ellos
-  --robot-sobre-z-index: 1100;
+  --robot-sobre-z-index: var(--mlt-sys-z-index-robot);
 }
 
 .c-robot__sobre {

@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 
 import { Tono } from '../../tono';
@@ -9,6 +9,7 @@ import { Tono } from '../../tono';
   selector: 'mlt-etiqueta-seccion',
   imports: [NgTemplateOutlet, MatIcon],
   templateUrl: './etiqueta-seccion.html',
+  styleUrl: './etiqueta-seccion.scss',
 })
 export class EtiquetaSeccion {
   readonly tono = input<Tono>('neutro');
@@ -16,6 +17,8 @@ export class EtiquetaSeccion {
   readonly nota = input<string>();
   /** Nombre del icono que va delante. */
   readonly icono = input<string>();
+  /** Con `false` el rótulo va en minúsculas y sin negrita, como un texto discreto (p. ej. «Prueba»). */
+  readonly mayusculas = input(true, { transform: booleanAttribute });
   /** Qué etiqueta HTML pinta. */
   readonly como = input<'h3' | 'h4' | 'p'>('h3');
 }

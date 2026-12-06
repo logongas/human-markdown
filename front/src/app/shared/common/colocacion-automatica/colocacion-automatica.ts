@@ -8,6 +8,7 @@ import { Chip } from '../../ui/componentes/chip/chip';
   selector: 'mlt-colocacion-automatica',
   imports: [Chip],
   templateUrl: './colocacion-automatica.html',
+  styleUrl: './colocacion-automatica.scss',
   host: { class: 'c-colocacion-automatica', '[hidden]': '!posiciones.personalizada(clave())' },
 })
 export class ColocacionAutomatica {

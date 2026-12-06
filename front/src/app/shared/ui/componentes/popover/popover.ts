@@ -9,6 +9,7 @@ const ARRIBA: ConnectedPosition = { originX: 'start', originY: 'top', overlayX: 
   selector: 'mlt-popover',
   imports: [CdkConnectedOverlay],
   templateUrl: './popover.html',
+  styleUrl: './popover.scss',
 })
 export class Popover {
   private readonly overlay = inject(Overlay);

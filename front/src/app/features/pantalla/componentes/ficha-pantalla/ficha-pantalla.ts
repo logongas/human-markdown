@@ -32,6 +32,7 @@ import { Wireframe } from '../wireframe/wireframe';
     Wireframe,
   ],
   templateUrl: './ficha-pantalla.html',
+  styleUrl: './ficha-pantalla.scss',
   host: { '[attr.data-ask]': 'ask()' },
 })
 export class FichaPantalla {

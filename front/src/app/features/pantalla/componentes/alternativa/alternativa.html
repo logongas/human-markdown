@@ -1,6 +1,6 @@
-<div class="c-alternativa l-flex l-flex--direction-column l-flex--gap-1" [attr.data-ask]="ask()">
-  <div class="c-alternativa__condicion l-flex l-flex--wrap l-flex--gap-1 l-flex--align-items-center">
-    <mlt-contador [valor]="'Si'" [forma]="'pildora'" />
+<div class="c-alternativa l-flex l-flex--direction-column l-flex--gap-2" [attr.data-ask]="ask()">
+  <div class="c-alternativa__condicion l-flex l-flex--wrap l-flex--gap-2 l-flex--align-items-center">
+    <mlt-contador [valor]="'Si'" [forma]="'pildora'" invertido />
     <b><mlt-texto-enlazado [texto]="partes().cond" /></b>
   </div>
   @if (partes().res || partes().a) {

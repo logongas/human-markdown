@@ -9,6 +9,7 @@ import { SpecService } from '../../../core/spec/spec.service';
   selector: 'mlt-cabecera',
   imports: [MatToolbar, MatIconButton, MatIcon],
   templateUrl: './cabecera.html',
+  styleUrl: './cabecera.scss',
 })
 export class Cabecera {
   protected readonly spec = inject(SpecService);

@@ -6,12 +6,12 @@
   [class.c-tarjeta--pulsable]="pulsable()"
 >
   @if (titulo() || icono() || plegable()) {
-    <div class="c-tarjeta__cabecera l-flex">
+    <div class="c-tarjeta__cabecera l-flex l-flex--align-items-center">
       <ng-content select="[inicio]" />
       @if (icono()) {
         <mat-icon class="c-tarjeta__icono">{{ icono() }}</mat-icon>
       }
-      <span class="c-tarjeta__titulo">{{ titulo() }}</span>
+      <span class="c-tarjeta__titulo l-flex__area--grow">{{ titulo() }}</span>
       <ng-content select="[acciones]" />
       @if (plegable()) {
         <button type="button" class="c-tarjeta__plegar" [attr.aria-expanded]="!plegada()" [attr.aria-label]="plegada() ? 'Desplegar' : 'Plegar'" (click)="alternar(); $event.stopPropagation()">

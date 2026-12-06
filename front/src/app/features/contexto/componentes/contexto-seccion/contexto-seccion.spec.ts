@@ -97,9 +97,10 @@ describe('ContextoSeccion', () => {
     expect(card.classList.contains('c-tarjeta--borde-izquierdo')).toBe(false);
   });
 
-  it('dolor pone el borde izquierdo de tono peligro', async () => {
+  it('dolor pone el borde izquierdo y conserva el tono neutro (sin rojo, como el prototipo)', async () => {
     const card = raiz(await crear({ dolor: true })).querySelector('mat-card')!;
-    expect(card.classList.contains('c-tarjeta--peligro')).toBe(true);
+    expect(card.classList.contains('c-tarjeta--neutro')).toBe(true);
+    expect(card.classList.contains('c-tarjeta--peligro')).toBe(false);
     expect(card.classList.contains('c-tarjeta--borde-izquierdo')).toBe(true);
   });
 

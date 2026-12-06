@@ -1,10 +1,13 @@
 import { booleanAttribute, Component, input } from '@angular/core';
 import { MatProgressBar } from '@angular/material/progress-bar';
 
-/** La barra mientras carga, los errores si falla y el contenido al terminar. */
+import { Pagina } from '../../layout/pagina/pagina';
+import { Mensajes } from '../mensajes/mensajes';
+
+/** La barra mientras carga, los errores si falla (dentro de una página, para que lleven su relleno) y el contenido al terminar. */
 @Component({
   selector: 'mlt-cargando',
-  imports: [MatProgressBar],
+  imports: [MatProgressBar, Mensajes, Pagina],
   templateUrl: './cargando.html',
 })
 export class Cargando {

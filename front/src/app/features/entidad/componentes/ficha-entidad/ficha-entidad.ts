@@ -36,6 +36,7 @@ import { FilaCampo, filasDeCampos } from './filas-campos';
     Titulo,
   ],
   templateUrl: './ficha-entidad.html',
+  styleUrl: './ficha-entidad.scss',
   host: { '[attr.data-ask]': 'ask()' },
 })
 export class FichaEntidad {

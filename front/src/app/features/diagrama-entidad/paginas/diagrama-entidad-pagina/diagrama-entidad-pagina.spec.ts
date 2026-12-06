@@ -115,6 +115,12 @@ describe('DiagramaEntidadPagina', () => {
     expect(lista.map((i) => i.querySelector('.c-vista-partida-item__sub')!.textContent)).toEqual(['2 entidades', '1 entidad', '3 entidades']);
   });
 
+  it('cada elemento de la lista lleva data-ask con el nombre del diagrama entre comillas «»', async () => {
+    const fixture = await crear();
+    const asks = items(fixture).map((i) => i.querySelector('a')!.getAttribute('data-ask'));
+    expect(asks).toEqual(['diagrama «Núcleo»', 'diagrama «Aparte»', 'diagrama «Diagrama completo»']);
+  });
+
   it('los enlaces de la lista van a /diagramas-entidades/<diagrama>', async () => {
     const fixture = await crear();
     const hrefs = items(fixture).map((i) => decodeURIComponent(i.querySelector('a')!.getAttribute('href')!));

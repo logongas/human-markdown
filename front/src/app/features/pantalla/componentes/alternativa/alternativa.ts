@@ -12,6 +12,7 @@ import { partesDeAlternativa } from './alternativa-partes';
   selector: 'mlt-alternativa',
   imports: [Contador, Llamada, Ref, TextoEnlazado],
   templateUrl: './alternativa.html',
+  styleUrl: './alternativa.scss',
 })
 export class Alternativa {
   readonly paso = input.required<Paso>();

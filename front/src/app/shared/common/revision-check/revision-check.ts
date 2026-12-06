@@ -9,6 +9,7 @@ import { RevisionProgreso } from '../revision-progreso/revision-progreso';
   selector: 'mlt-revision-check',
   imports: [Check, RevisionProgreso],
   templateUrl: './revision-check.html',
+  styleUrl: './revision-check.scss',
   host: { class: 'c-revision-check', '[hidden]': '!existe()' },
 })
 export class RevisionCheck {

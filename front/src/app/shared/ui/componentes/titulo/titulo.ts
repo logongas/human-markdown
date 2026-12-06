@@ -13,6 +13,7 @@ function resumir(texto: string): string {
   selector: 'mlt-titulo',
   imports: [MatIcon],
   templateUrl: './titulo.html',
+  styleUrl: './titulo.scss',
   host: { '[attr.data-ask]': 'askEfectivo() || null' },
 })
 export class Titulo {

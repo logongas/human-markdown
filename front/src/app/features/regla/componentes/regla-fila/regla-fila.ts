@@ -15,6 +15,7 @@ import { TextoEnlazado } from '../../../referencia/componentes/texto-enlazado/te
   selector: 'mlt-regla-fila',
   imports: [Chip, Llamada, Nota, RevisionCheck, Ref, TextoEnlazado],
   templateUrl: './regla-fila.html',
+  styleUrl: './regla-fila.scss',
 })
 export class ReglaFila {
   readonly regla = input.required<Regla>();

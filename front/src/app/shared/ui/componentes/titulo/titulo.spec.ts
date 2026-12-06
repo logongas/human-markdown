@@ -60,6 +60,16 @@ describe('Titulo', () => {
     expect(b.raiz.querySelector('.c-titulo__subtitulo')?.textContent?.trim()).toBe('');
   });
 
+  it('sin descripción ni contenido proyectado el subtítulo no tiene texto ni elementos (el CSS lo oculta con :empty)', async () => {
+    const sin = await crear({ titulo: 'Hola' });
+    const vacio = sin.raiz.querySelector('.c-titulo__subtitulo')!;
+    expect(vacio.textContent).toBe('');
+    expect(vacio.children.length).toBe(0);
+    TestBed.resetTestingModule();
+    const con = await crear({ titulo: 'Hola', descripcion: 'Un texto' });
+    expect(con.raiz.querySelector('.c-titulo__subtitulo')?.textContent).not.toBe('');
+  });
+
   it('proyecta contenido en el subtítulo, detrás de la descripción', async () => {
     await TestBed.configureTestingModule({ imports: [HostPrueba] }).compileComponents();
     const fixture = TestBed.createComponent(HostPrueba);

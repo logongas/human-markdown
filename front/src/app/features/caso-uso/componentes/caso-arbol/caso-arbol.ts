@@ -81,7 +81,7 @@ const porPaso = (a: NotaArbol, b: NotaArbol): number =>
   selector: 'mlt-caso-arbol',
   imports: [NgTemplateOutlet, TarjetaPantalla, Chip, Contador, Ref, TextoEnlazado, OperacionEnlace],
   templateUrl: './caso-arbol.html',
-  styleUrl: './caso-arbol.scss',
+  styleUrls: ['./caso-arbol.scss', './caso-arbol-notas.scss'],
 })
 export class CasoArbol {
   private readonly spec = inject(SpecService);

@@ -11,6 +11,7 @@ import { TextoEnlazado } from '../../../referencia/componentes/texto-enlazado/te
   selector: 'mlt-contexto-seccion',
   imports: [Tarjeta, RevisionCheck, Texto, TextoEnlazado, Nota],
   templateUrl: './contexto-seccion.html',
+  styleUrl: './contexto-seccion.scss',
 })
 export class ContextoSeccion {
   /** «Qué es» o «Qué duele hoy». */
@@ -20,7 +21,7 @@ export class ContextoSeccion {
   readonly parrafos = input.required<string[]>();
   /** Texto destacado (el «Qué es»). */
   readonly destacado = input(false);
-  /** Borde a la izquierda con tono `peligro` (el «Qué duele hoy»). */
+  /** Borde grueso a la izquierda, del tono neutro como en el prototipo (el «Qué duele hoy»). */
   readonly dolor = input(false);
   /** Texto para `data-ask`, por ejemplo «sección «Qué es»». */
   readonly ask = input.required<string>();

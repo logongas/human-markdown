@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, inject, input, output, signal } from '@angular/core';
+import { Component, computed, forwardRef, ElementRef, inject, input, output, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { rutaDeReferencia } from '../../../../core/spec/enlaces';
@@ -18,7 +18,7 @@ export interface RefPulsada {
 /** Referencia a un elemento de la spec (`R-01`, `VAL-04`…) como chip pulsable: un clic abre su ficha y un doble clic va a la pieza. */
 @Component({
   selector: 'mlt-ref',
-  imports: [Chip, Popover, RefPopover],
+  imports: [Chip, Popover, forwardRef(() => RefPopover)],
   templateUrl: './ref.html',
 })
 export class Ref {

@@ -1,9 +1,16 @@
 <nav class="c-menu-lateral">
   <mat-nav-list>
     @for (o of opciones(); track o.id) {
-      <a mat-list-item [routerLink]="['/', o.id]" routerLinkActive="c-menu-lateral__opcion--activa">
+      <a
+        mat-list-item
+        class="c-menu-lateral__opcion"
+        [routerLink]="['/', o.id]"
+        routerLinkActive="c-menu-lateral__opcion--activa"
+        #rla="routerLinkActive"
+        [activated]="rla.isActive"
+      >
         <mat-icon matListItemIcon>{{ o.icono }}</mat-icon>
-        <span matListItemTitle>{{ o.titulo }}</span>
+        <span matListItemTitle class="c-menu-lateral__titulo">{{ o.titulo }}</span>
         <span matListItemMeta class="c-menu-lateral__meta">
           @if (o.claves) {
             <mlt-revision-progreso [claves]="o.claves" />

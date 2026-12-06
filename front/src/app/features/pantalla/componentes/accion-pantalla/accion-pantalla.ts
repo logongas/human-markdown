@@ -16,6 +16,7 @@ export type AccionEnPantalla = ReturnType<Especificacion['accionesEnPantalla']>[
   selector: 'mlt-accion-pantalla',
   imports: [Alternativa, OperacionFicha, ReglaFila, Ref, Tarjeta, TextoEnlazado],
   templateUrl: './accion-pantalla.html',
+  styleUrl: './accion-pantalla.scss',
 })
 export class AccionPantalla {
   readonly accion = input.required<AccionEnPantalla>();

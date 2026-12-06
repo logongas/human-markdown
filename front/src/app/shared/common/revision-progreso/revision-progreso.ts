@@ -8,6 +8,7 @@ import { Contador } from '../../ui/componentes/contador/contador';
   selector: 'mlt-revision-progreso',
   imports: [Contador],
   templateUrl: './revision-progreso.html',
+  styleUrl: './revision-progreso.scss',
   host: { '[hidden]': '!progreso().total' },
 })
 export class RevisionProgreso {

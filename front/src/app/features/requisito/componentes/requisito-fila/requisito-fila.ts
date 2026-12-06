@@ -13,6 +13,7 @@ import { TextoEnlazado } from '../../../referencia/componentes/texto-enlazado/te
   selector: 'mlt-requisito-fila',
   imports: [Chip, OperacionEnlace, Ref, RevisionCheck, TextoEnlazado],
   templateUrl: './requisito-fila.html',
+  styleUrl: './requisito-fila.scss',
 })
 export class RequisitoFila {
   private readonly spec = inject(SpecService);

@@ -34,6 +34,7 @@ function simularMedidas(): void {
       [aristas]="aristas()"
       [vertical]="vertical()"
       [draggable]="draggable()"
+      [etiquetasAlResaltar]="etiquetasAlResaltar()"
       [directional]="directional()"
       [arrows]="arrows()"
       [ajustar]="ajustar()"
@@ -56,6 +57,7 @@ class Anfitrion {
   readonly aristas = signal<AristaDiagrama[]>([{ from: 'a', to: 'b' }]);
   readonly vertical = signal(false);
   readonly draggable = signal(false);
+  readonly etiquetasAlResaltar = signal(false);
   readonly directional = signal(false);
   readonly arrows = signal(true);
   readonly ajustar = signal(true);
@@ -173,6 +175,14 @@ describe('Diagrama', () => {
     expect(contenedor(fixture).getAttribute('data-ask')).toBe('que hace esto');
     const sin = await montar();
     expect(contenedor(sin).hasAttribute('data-ask')).toBe(false);
+  });
+
+  it('etiquetasAlResaltar pone el modificador que oculta las etiquetas sin resaltar', async () => {
+    const fixture = await montar();
+    expect(contenedor(fixture).classList).not.toContain('c-diagrama--etiquetas-al-resaltar');
+    fixture.componentInstance.etiquetasAlResaltar.set(true);
+    await fixture.whenStable();
+    expect(contenedor(fixture).classList).toContain('c-diagrama--etiquetas-al-resaltar');
   });
 
   describe('medidas y colocación', () => {

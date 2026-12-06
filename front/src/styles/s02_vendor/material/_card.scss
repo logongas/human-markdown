@@ -1,4 +1,4 @@
-// La tarjeta de Material para toda la app. Nunca se tocan las clases internas .mdc-* ni .mat-mdc-*.
+// La tarjeta de Material para toda la app (ADR-02): solo con sus overrides, sin tocar las clases internas de Material.
 @use '@angular/material' as mat;
 
 html {

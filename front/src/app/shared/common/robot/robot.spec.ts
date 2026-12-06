@@ -74,6 +74,18 @@ describe('Robot', () => {
     expect(botonFijo(fixture).getAttribute('aria-label')).toBe('Pedir un cambio a Claude sobre esta vista');
   });
 
+  it('los dos botones son botones de verdad (type=button) con etiqueta y el de la pieza es el pequeño', async () => {
+    const fixture = await crear();
+    const el = pieza('<section data-ask="entidad Cuenta"></section>');
+    pasarRaton(el);
+    await fixture.whenStable();
+    expect(botonFijo(fixture).type).toBe('button');
+    expect(botonPieza(fixture).type).toBe('button');
+    expect(botonPieza(fixture).getAttribute('aria-label')).toBe('Pedir un cambio a Claude sobre esto');
+    expect(botonPieza(fixture).classList).toContain('c-boton-flotante--pequeno');
+    expect(botonFijo(fixture).classList).not.toContain('c-boton-flotante--pequeno');
+  });
+
   it('un mouseover sobre una pieza con data-ask enseña el botón en su esquina superior derecha', async () => {
     const fixture = await crear();
     const el = pieza('<div data-ask="entidad Cuenta"><span>x</span></div>');
