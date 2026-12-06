@@ -138,6 +138,13 @@ describe('OperacionFicha', () => {
       expect(nota.querySelectorAll('mlt-chip').length).toBe(0);
     });
 
+    it('con envía sin campos y con nota pinta «nada — nota»', async () => {
+      const fixture = await crear(operacion({ tieneEnvia: true, enviaNota: 'todos los datos los pone el banco' }));
+      const nota = raiz(fixture).querySelector('mlt-nota')!;
+      expect(nota.textContent!.replace(/\s+/g, ' ').trim()).toBe('Puede enviar: nada — todos los datos los pone el banco');
+      expect(nota.querySelectorAll('mlt-chip').length).toBe(0);
+    });
+
     it('pinta los grupos de validaciones y de reglas que hace', async () => {
       const fixture = await crear(operacion({ valida: [regla('VAL-01', 'VAL')], hace: [regla('RN-01', 'RN'), regla('RN-02', 'RN')] }));
       const grupos = raiz(fixture).querySelectorAll('mlt-grupo-reglas');

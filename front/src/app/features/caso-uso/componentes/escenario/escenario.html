@@ -19,7 +19,7 @@
   @if (escenario().prueba.length) {
     <div class="c-escenario__prueba l-flex l-flex--wrap l-flex--gap-1 l-flex--align-items-center">
       <mlt-etiqueta-seccion [como]="'p'">Prueba</mlt-etiqueta-seccion>
-      @for (id of escenario().prueba; track id) {
+      @for (id of escenario().prueba; track $index) {
         <mlt-ref [id]="id" />
       }
     </div>

@@ -36,10 +36,10 @@
         @for (campo of operacion().enviaCampos; track campo) {
           <mlt-chip [mono]="true">{{ campo }}</mlt-chip>
         }
-        @if (operacion().enviaNota) {
+        @if (!operacion().enviaCampos.length) {
+          nada{{ operacion().enviaNota ? ' — ' + operacion().enviaNota : '' }}
+        } @else if (operacion().enviaNota) {
           {{ operacion().enviaNota }}
-        } @else if (!operacion().enviaCampos.length) {
-          nada
         }
       </mlt-nota>
     }

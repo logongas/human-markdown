@@ -79,7 +79,7 @@
       }
       <mlt-contador [valor]="n.nota.paso.n" [tono]="'peligro'" [forma]="'circulo'" />
       <mlt-texto-enlazado [texto]="n.nota.paso.text" />
-      @for (regla of n.nota.paso.rules; track regla) {
+      @for (regla of n.nota.paso.rules; track $index) {
         <mlt-ref [id]="regla" />
       }
       @if (n.operacion) {

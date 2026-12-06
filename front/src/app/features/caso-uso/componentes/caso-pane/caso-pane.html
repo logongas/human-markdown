@@ -6,7 +6,7 @@
       <mlt-titulo [nivel]="2" [titulo]="caso().nombre" />
     </div>
     <div class="l-extremo__area-derecha l-flex l-flex--wrap l-flex--gap-1">
-      @for (id of caso().requisitos; track id) {
+      @for (id of caso().requisitos; track $index) {
         <mlt-ref [id]="id" />
       }
     </div>
