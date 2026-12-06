@@ -34,17 +34,17 @@ front, qué no tocar y, desde la vuelta 2, la lista de fallos de la anterior).
 En cada vuelta, por este orden:
 
 1. **Implementar**: un subagente `general-purpose` por tarea, lanzando en paralelo las del mismo grupo y respetando el orden de
-   los grupos de `tareas.md`. Cada uno toca **solo los ficheros de su tarea**, sigue las convenciones de la wiki, **no hace
+   los grupos de `tareas.md`. Cada uno toca **solo los ficheros de su tarea** (que pueden ser de una fase anterior si la tarea es un cambio o una ampliación de ese código: «Reglas para todas las fases» de `fases.md`), sigue las convenciones de la wiki, **no hace
    commits y no escribe tests** (de eso se ocupa el paso 3). En las vueltas 2 y 3 solo se relanzan las tareas con fallos, con
    la lista de fallos como entrada.
 2. **Verificar**: un subagente `general-purpose` **de solo lectura** (se le dice expresamente que no modifique nada) comprueba,
    tarea por tarea, los criterios de aceptación y las reglas de arquitectura: carpetas, imports permitidos entre
    `shared`/`core`/`features`, clases BEM `c-*`, prefijo `mlt-`, nada de `innerHTML` ni HTML vanilla en páginas y diálogos,
-   sin `MatDialog` fuera de su servicio, nada fuera del alcance de la tarea. Devuelve **OK/KO por tarea** con ficheros y
+   sin `MatDialog` fuera de su servicio, nada fuera del alcance de la tarea (los ficheros de fases anteriores que la tarea nombra **sí** están dentro), y que los patrones repetidos usan el componente genérico que ya existe en vez de HTML y CSS copiados. Devuelve **OK/KO por tarea** con ficheros y
    líneas. **Si hay algún KO se pasa directamente a la vuelta siguiente**, saltando los tests de esta vuelta (no se gastan
    tests en código que se va a cambiar).
 3. **Tests**: un subagente `general-purpose` escribe los `.spec.ts` y los tests de lógica que pide cada tarea (mínimo «se
-   crea» con `setInput` en cada componente). **Nunca se borran ni se debilitan tests para que pasen.**
+   crea» con `setInput` en cada componente). **Nunca se borran ni se debilitan tests para que pasen**; si una tarea cambia código anterior, se actualizan sus tests para reflejar el cambio sin quitar comprobaciones.
 4. **Ejecutar**: un subagente `general-purpose` lanza `cd front && npx ng build --configuration development` y
    `npx ng test --watch=false` y devuelve un resumen de los fallos (mensaje, fichero, línea).
    - En las fases con navegador (**3, 4, 5 y 6**) además levanta `npx ng serve` en segundo plano, abre la app con las

@@ -17,7 +17,8 @@ Los ficheros viven en `agents_plans/2026-12-06-front-angular-explorador/` (ruta 
 - `tareas_faseN/`: lo que crea este skill.
 
 Este skill **escribe solo en esa carpeta** (`fases.md` para el check y `tareas_faseN/`). No toca código, ni la wiki, ni los
-planes anteriores.
+planes anteriores. Las tareas que planifica **sí pueden crear, ampliar o corregir código de fases anteriores** (ver «Reglas para
+todas las fases» de `fases.md`).
 
 ## 1. Localizar y comprobar
 
@@ -31,7 +32,7 @@ planes anteriores.
 
 ## 2. Leer lo necesario
 
-- `fases.md` entero y de `tareas.md` el apartado de la fase (y su Intención, Decisiones y Dudas pendientes).
+- `fases.md` entero (**incluido el bloque «Reglas para todas las fases»**) y de `tareas.md` el apartado de la fase (y su Intención, Decisiones y Dudas pendientes).
 - El `tareas_faseK/tareas.md` de cada fase anterior, en especial sus secciones **«Cómo ha quedado»** y **«Qué documentar en la
   wiki»** (las rellena `do-implementar-fase`).
 - El skill `k-wiki` y las páginas de `agents_wiki/front/` que afecten a la fase: `arquitectura.md`, `ADR.md`, `glosario.md`,
@@ -47,6 +48,12 @@ ve esta conversación: su prompt lleva todo lo que necesita. Preguntas típicas:
 - API real de los componentes ya hechos (inputs, outputs, selectores, nombres de ficheros).
 - Convenciones vigentes: BEM `c-*`, `data-ask`, imports permitidos entre `shared`/`core`/`features`, forma de los `.spec.ts`.
 - Tests y servicios existentes que la fase va a usar o ampliar.
+
+- **Inventario de patrones repetidos** (siempre): qué patrones visuales o de colocación va a repetir esta fase (chips, filas, cabeceras,
+  avisos, tarjetas, layouts…) y cuáles ya tienen componente genérico en `shared/ui` o en una feature; los que falten se planifican
+  como componentes genéricos con variantes, no como copias locales.
+- **Qué código anterior hay que ampliar o corregir** según «Cómo ha quedado» de las fases previas (inputs, modificadores o `output`
+  que faltan, fallos, desvíos del plan).
 
 Deben devolver **ficheros y líneas**. Lo que se escriba en las tareas se apoya en lo que devuelvan, no en lo que decía el plan.
 
@@ -91,6 +98,10 @@ Cabecera YAML con `description`. Debe poder ejecutarse leyendo solo ese fichero 
 - **Fuera de alcance de la tarea**.
 
 Tamaño de tarea: lo que cabe en un subagente (un componente o un grupo de componentes muy ligados).
+
+**Cambios sobre código anterior**: cada uno es **una tarea propia** (el implementador de `do-implementar-fase` solo toca los
+ficheros de su tarea): la tarea nombra los ficheros que modifica, mantiene la API salvo que diga otra cosa y pide actualizar sus tests
+sin debilitarlos. Lo mismo para los componentes genéricos que falten.
 
 ## 6. Terminar
 
