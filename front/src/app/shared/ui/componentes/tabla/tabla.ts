@@ -16,6 +16,8 @@ export class Tabla<T = unknown> {
   readonly pulsable = input(false, { transform: booleanAttribute });
   /** Devuelve una clase para las filas especiales (por ejemplo, la de una relación). */
   readonly claseFila = input<(fila: T) => string | null>();
+  /** Devuelve el `data-ask` de una fila (la pieza para el robot) o `null`/`undefined` si no lleva. */
+  readonly askFila = input<(fila: T) => string | null | undefined>();
   readonly filaPulsada = output<T>();
 
   protected readonly columnas = contentChildren(Columna);
@@ -27,6 +29,10 @@ export class Tabla<T = unknown> {
 
   protected claseDe(fila: T): string | null {
     return this.claseFila()?.(fila) ?? null;
+  }
+
+  protected askDe(fila: T): string | null {
+    return this.askFila()?.(fila) ?? null;
   }
 
   protected pulsar(fila: T): void {

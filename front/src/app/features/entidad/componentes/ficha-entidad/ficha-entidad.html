@@ -5,7 +5,7 @@
 <mlt-dos-paneles>
   <div izquierda class="c-ficha-entidad__datos l-flex l-flex--direction-column l-flex--gap-2">
     <mlt-texto [destacado]="true"><mlt-texto-enlazado [texto]="entidad().descripcion" /></mlt-texto>
-    <mlt-tabla [datos]="filas()" [conTarjeta]="false" [claseFila]="claseFila">
+    <mlt-tabla [datos]="filas()" [conTarjeta]="false" [claseFila]="claseFila" [askFila]="askFila">
       <mlt-columna campo="nombre" titulo="Campo" [destacada]="true" />
       <mlt-columna campo="tipo" titulo="Tipo">
         <ng-template let-fila>

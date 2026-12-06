@@ -23,6 +23,7 @@
     <tr mat-row *matRowDef="let fila; columns: campos()"
         class="c-tabla__fila"
         [class]="claseDe(fila)"
+        [attr.data-ask]="askDe(fila)"
         [class.c-tabla__fila--pulsable]="pulsable()"
         [attr.tabindex]="pulsable() ? 0 : null"
         (click)="pulsar(fila)"

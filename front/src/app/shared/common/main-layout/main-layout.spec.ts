@@ -8,6 +8,7 @@ import { BehaviorSubject } from 'rxjs';
 import { Especificacion } from '../../../core/spec/modelo';
 import { SpecService } from '../../../core/spec/spec.service';
 import { MenuLateral } from '../menu-lateral/menu-lateral';
+import { Robot } from '../robot/robot';
 import { MainLayout } from './main-layout';
 
 /** Sustituye al menú real (que necesita el modelo completo): lee `spec.m` al crearse, como las páginas. */
@@ -17,6 +18,10 @@ class MenuFalso {
     inject(SpecService).m;
   }
 }
+
+/** Sustituye al robot real (que necesita el diálogo de petición, el router y el snackbar). */
+@Component({ selector: 'mlt-robot', template: '<span class="robot-falso">🤖</span>' })
+class RobotFalso {}
 
 const lecturas: string[] = [];
 
@@ -46,7 +51,18 @@ describe('MainLayout', () => {
     TestBed.configureTestingModule({
       imports: [MainLayout],
       providers: [
-        provideRouter([{ path: '', component: MainLayout, children: [{ path: 'pagina', component: PaginaFalsa }] }]),
+        provideRouter([
+          {
+            path: '',
+            component: MainLayout,
+            children: [
+              { path: 'pagina', component: PaginaFalsa },
+              { path: 'otra', component: PaginaFalsa },
+              { path: 'progreso', component: PaginaFalsa, data: { robot: false } },
+              { path: 'activo', component: PaginaFalsa, data: { robot: true } },
+            ],
+          },
+        ]),
         {
           provide: SpecService,
           useValue: {
@@ -63,7 +79,7 @@ describe('MainLayout', () => {
         { provide: BreakpointObserver, useValue: { observe: () => coincide } },
       ],
     });
-    TestBed.overrideComponent(MainLayout, { remove: { imports: [MenuLateral] }, add: { imports: [MenuFalso] } });
+    TestBed.overrideComponent(MainLayout, { remove: { imports: [MenuLateral, Robot] }, add: { imports: [MenuFalso, RobotFalso] } });
   });
 
   const raiz = (f: { nativeElement: unknown }) => f.nativeElement as HTMLElement;
@@ -145,6 +161,86 @@ describe('MainLayout', () => {
       await harness.navigateByUrl('/pagina');
       await harness.fixture.whenStable();
       expect(raiz(harness.fixture).querySelector('.pagina-falsa')).not.toBeNull();
+    });
+  });
+
+  describe('robot', () => {
+    const robot = (f: { nativeElement: unknown }) => raiz(f).querySelector('mlt-robot');
+
+    it('mientras no hay modelo no se crea', async () => {
+      const fixture = await crear();
+      expect(robot(fixture)).toBeNull();
+    });
+
+    it('con el modelo cargado sale, también sin ninguna navegación hecha', async () => {
+      modelo.set(modeloMinimo);
+      const fixture = await crear();
+      expect(robot(fixture)!.querySelector('.robot-falso')).not.toBeNull();
+    });
+
+    it('sale al llegar el modelo y desaparece si el modelo vuelve a ser null', async () => {
+      const fixture = await crear();
+      modelo.set(modeloMinimo);
+      await fixture.whenStable();
+      expect(robot(fixture)).not.toBeNull();
+      modelo.set(null);
+      await fixture.whenStable();
+      expect(robot(fixture)).toBeNull();
+    });
+
+    it('no sale si el recurso falla y no hay modelo', async () => {
+      recurso.error.set(new Error('no hay spec'));
+      const fixture = await crear();
+      expect(robot(fixture)).toBeNull();
+    });
+
+    it('sale en una página normal', async () => {
+      modelo.set(modeloMinimo);
+      const harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl('/pagina');
+      await harness.fixture.whenStable();
+      expect(robot(harness.fixture)).not.toBeNull();
+    });
+
+    it('no sale en la ruta con data.robot = false (progreso)', async () => {
+      modelo.set(modeloMinimo);
+      const harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl('/progreso');
+      await harness.fixture.whenStable();
+      expect(raiz(harness.fixture).querySelector('.pagina-falsa')).not.toBeNull();
+      expect(robot(harness.fixture)).toBeNull();
+    });
+
+    it('sale en una ruta con data.robot = true', async () => {
+      modelo.set(modeloMinimo);
+      const harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl('/activo');
+      await harness.fixture.whenStable();
+      expect(robot(harness.fixture)).not.toBeNull();
+    });
+
+    it('al navegar de progreso a otra página sale, y al volver a progreso desaparece', async () => {
+      modelo.set(modeloMinimo);
+      const harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl('/progreso');
+      await harness.fixture.whenStable();
+      expect(robot(harness.fixture)).toBeNull();
+
+      await harness.navigateByUrl('/otra');
+      await harness.fixture.whenStable();
+      expect(robot(harness.fixture)).not.toBeNull();
+
+      await harness.navigateByUrl('/progreso');
+      await harness.fixture.whenStable();
+      expect(robot(harness.fixture)).toBeNull();
+    });
+
+    it('en progreso no sale aunque el modelo llegue después de navegar', async () => {
+      const harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl('/progreso');
+      modelo.set(modeloMinimo);
+      await harness.fixture.whenStable();
+      expect(robot(harness.fixture)).toBeNull();
     });
   });
 

@@ -68,4 +68,46 @@ describe('Titulo', () => {
     expect(subtitulo.querySelector('.extra')?.textContent).toBe('extra');
     expect(subtitulo.textContent).toContain('Desc');
   });
+
+  describe('data-ask', () => {
+    it('por defecto es título «<titulo>»', async () => {
+      const { raiz } = await crear({ titulo: 'Cuentas' });
+      expect(raiz.getAttribute('data-ask')).toBe('título «Cuentas»');
+    });
+
+    it('con un título de 60 caracteres no se recorta', async () => {
+      const sesenta = 'a'.repeat(60);
+      const { raiz } = await crear({ titulo: sesenta });
+      expect(raiz.getAttribute('data-ask')).toBe(`título «${sesenta}»`);
+    });
+
+    it('un título largo se recorta a 60 caracteres con «…»', async () => {
+      const { raiz } = await crear({ titulo: 'b'.repeat(80) });
+      expect(raiz.getAttribute('data-ask')).toBe(`título «${'b'.repeat(59)}…»`);
+    });
+
+    it('un ask explícito sustituye al automático', async () => {
+      const { raiz } = await crear({ titulo: 'Cuentas', ask: 'cabecera de la página' });
+      expect(raiz.getAttribute('data-ask')).toBe('cabecera de la página');
+    });
+
+    it('un ask vacío quita el atributo', async () => {
+      const { raiz } = await crear({ titulo: 'Cuentas', ask: '' });
+      expect(raiz.hasAttribute('data-ask')).toBe(false);
+    });
+
+    it('sigue al título si cambia', async () => {
+      const { fixture, raiz } = await crear({ titulo: 'Uno' });
+      fixture.componentRef.setInput('titulo', 'Dos');
+      await fixture.whenStable();
+      expect(raiz.getAttribute('data-ask')).toBe('título «Dos»');
+    });
+
+    it('en el host proyectado también lleva data-ask', async () => {
+      await TestBed.configureTestingModule({ imports: [HostPrueba] }).compileComponents();
+      const fixture = TestBed.createComponent(HostPrueba);
+      await fixture.whenStable();
+      expect((fixture.nativeElement as HTMLElement).querySelector('mlt-titulo')!.getAttribute('data-ask')).toBe('título «T»');
+    });
+  });
 });

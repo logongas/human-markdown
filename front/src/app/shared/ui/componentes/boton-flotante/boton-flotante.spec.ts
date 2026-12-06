@@ -75,6 +75,15 @@ describe('BotonFlotante', () => {
     expect(boton.getAttribute('aria-pressed')).toBe('true');
   });
 
+  it('con posicion fija lleva la clase de botón fijo y con en-linea no', async () => {
+    const fija = await crear({ etiqueta: 'x', posicion: 'fija' });
+    expect(fija.boton.classList).toContain('c-boton-flotante--fija');
+    expect(fija.boton.classList).not.toContain('c-boton-flotante--pequeno');
+    TestBed.resetTestingModule();
+    const enLinea = await crear({ etiqueta: 'x', posicion: 'en-linea' });
+    expect(enLinea.boton.classList).not.toContain('c-boton-flotante--fija');
+  });
+
   it('deshabilitado desactiva el botón', async () => {
     const { boton } = await crear({ etiqueta: 'x', deshabilitado: true });
     expect(boton.disabled).toBe(true);

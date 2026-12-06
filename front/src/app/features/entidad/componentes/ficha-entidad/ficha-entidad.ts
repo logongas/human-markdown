@@ -57,4 +57,5 @@ export class FichaEntidad {
   );
 
   protected readonly claseFila = (fila: FilaCampo): string | null => (fila.relacion ? 'c-ficha-entidad__fila--relacion' : null);
+  protected readonly askFila = (fila: FilaCampo): string => `campo ${fila.nombre}`;
 }

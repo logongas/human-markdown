@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { SpecJson } from '../../../../api/spec/spec.model';
+import { contextoDe } from '../../../../core/peticion/peticion';
 import { RevisionService } from '../../../../core/revision/revision.service';
 import { Especificacion } from '../../../../core/spec/modelo';
 import { SpecService } from '../../../../core/spec/spec.service';
@@ -89,6 +90,23 @@ describe('FichaEntidad', () => {
 
   it('el host lleva data-ask con la entidad', async () => {
     expect(raiz(await crear()).getAttribute('data-ask')).toBe('entidad Cuenta');
+  });
+
+  it('cada fila de la tabla lleva data-ask «campo <nombre>», también las relaciones', async () => {
+    const fixture = await crear();
+    expect(filas(fixture).map((f) => f.getAttribute('data-ask'))).toEqual([
+      'campo titular',
+      'campo estado',
+      'campo saldo',
+      'campo movimientos',
+      'campo banco',
+    ]);
+  });
+
+  it('desde una celda el contexto es la entidad y el campo', async () => {
+    const fixture = await crear();
+    const celda = filas(fixture)[2].querySelector('td')!;
+    expect(contextoDe(celda, 'Entidades')).toEqual(['vista «Entidades»', 'entidad Cuenta', 'campo saldo']);
   });
 
   it('pinta el título con el nombre y el check de la entidad', async () => {

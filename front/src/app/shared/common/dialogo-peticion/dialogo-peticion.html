@@ -1,0 +1,42 @@
+<mlt-dialogo [titulo]="'Pedir un cambio a Claude'">
+  <div class="l-flex l-flex--direction-column l-flex--gap-3" data-sin-robot>
+    <mlt-campo-edicion
+      etiqueta="Agente (panel de herdr)"
+      marcador="w11:p2"
+      [valor]="panel()"
+      (valorChange)="peticion.recordarPanel($event)"
+    />
+
+    <div class="l-flex l-flex--direction-column l-flex--gap-1">
+      <mlt-etiqueta-seccion>Sobre qué</mlt-etiqueta-seccion>
+      <div class="l-flex l-flex--wrap l-flex--align-items-center l-flex--gap-1">
+        @for (parte of datos.contexto; track $index) {
+          @if (!$first) {
+            <span aria-hidden="true">›</span>
+          }
+          <mlt-chip>{{ parte }}</mlt-chip>
+        }
+      </div>
+    </div>
+
+    <mlt-campo-edicion
+      tipo="area"
+      [filas]="4"
+      etiqueta="¿Qué quieres cambiar?"
+      marcador="Ej.: que el campo id se llame identificador"
+      [(valor)]="texto"
+      (enviar)="enviar()"
+    />
+
+    <mlt-tarjeta [plegable]="true" [plegada]="true" titulo="Ver el texto que se enviará">
+      <pre class="c-dialogo-peticion__vista-previa">{{ mensaje() }}</pre>
+    </mlt-tarjeta>
+
+    <mlt-mensajes [mensajes]="errores()" />
+
+    <div class="l-flex l-flex--justify-content-flex-end l-flex--gap-3">
+      <button matButton type="button" mat-dialog-close>Cancelar</button>
+      <button matButton="filled" type="button" [disabled]="!puedeEnviar()" (click)="enviar()">Enviar</button>
+    </div>
+  </div>
+</mlt-dialogo>

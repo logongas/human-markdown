@@ -1,0 +1,15 @@
+// Solo posición: colores, sombra y tamaño son del diseño gráfico.
+.c-boton-flotante {
+  // Tokens de diseño
+  --boton-flotante-fija-derecha: var(--mlt-sys-margin-6);
+  --boton-flotante-fija-abajo: var(--mlt-sys-margin-6);
+  // Por debajo de los diálogos de Material (z-index 1000)
+  --boton-flotante-fija-z-index: 900;
+
+  &--fija {
+    position: fixed;
+    right: var(--boton-flotante-fija-derecha);
+    bottom: var(--boton-flotante-fija-abajo);
+    z-index: var(--boton-flotante-fija-z-index);
+  }
+}

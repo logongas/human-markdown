@@ -6,6 +6,7 @@ import { MatIcon } from '@angular/material/icon';
   selector: 'mlt-boton-flotante',
   imports: [MatIcon],
   templateUrl: './boton-flotante.html',
+  styleUrl: './boton-flotante.scss',
 })
 export class BotonFlotante {
   /** `aria-label` y tooltip. */
