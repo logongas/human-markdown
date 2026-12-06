@@ -23,6 +23,25 @@ anterior está implementada, para ver cómo ha quedado el código. Lo que no dig
 - Comandos de comprobación (desde la raíz del repo): `cd front && npx ng build --configuration development` y
   `cd front && npx ng test --watch=false`.
 
+## Reglas para todas las fases
+
+Valen para planificar e implementar cualquier fase, y mandan sobre lo que diga una fase en concreto.
+
+- **Las fases no son compartimentos.** Cualquier fase puede **crear, ampliar o corregir** código de las anteriores: componentes de
+  `shared/` o de una feature, páginas, diálogos, servicios, rutas y tests. Lo hecho antes puede quedarse corto o estar mal; se
+  arregla donde está, sin duplicarlo ni rodearlo con un parche.
+- **Cada cambio sobre código anterior es una tarea propia** de la fase (con sus tests, que se actualizan pero **nunca se
+  debilitan**). Se anota en «Cómo ha quedado» y en «Qué documentar en la wiki» de esa fase.
+- **Un patrón visual repetido es un componente genérico con variantes** (`tono`, tamaño, icono…), no una copia por feature
+  (ejemplo: todos los chips `R-01`, `VAL-04`, `CC-01` son un `mlt-chip` que solo cambia de tono). Antes de planificar una fase se
+  busca qué patrones repetidos faltan por componente.
+- **Layouts**: para colocar se usa `l-flex`, `l-columns` y `l-extremo` en la plantilla; un componente de `shared/ui/layout/` solo si la
+  colocación es compleja y se repite. Un componente no escribe su propio `display: flex/grid` solo para colocar a sus hijos si `l-*`
+  lo resuelve.
+- **Mandan los skills `k-wiki` y la wiki** (`agents_wiki/front/`) para carpetas, nombres, imports y estilo.
+- **El robot 🤖 no aparece en la vista Progreso** (no es contenido de la spec); el prototipo sí lo muestra y no se copia. Propuesta:
+  la ruta `progreso` lleva `data: { robot: false }` y `main-layout` solo pinta el robot si la ruta no lo desactiva (Fases 3 y 4).
+
 ## Resumen
 
 - [x] Fase 0 · Marco (hecha)
@@ -56,10 +75,16 @@ redirect a `progreso`. Los datos salen de `front/public/api/spec.json`.
 
 ## Fase 1 · Componentes de `shared`
 
-- [ ] Planificada
+- [x] Planificada
 - [ ] Implementada
 
 Carpeta de tareas: `tareas_fase1/`
+
+> La lista de abajo es la idea inicial. **Lo que vale es `tareas_fase1/tareas.md`**: tras un inventario de patrones repetidos del
+> prototipo la fase incluye además `mlt-chip`, `mlt-contador`, `mlt-punto`, `mlt-check`, `mlt-etiqueta-seccion`, `mlt-fila-dato`,
+> `mlt-llamada`, la barra y la rueda de progreso, `mlt-popover`, `mlt-boton-flotante`, `mlt-campo-edicion`, los layouts
+> `mlt-pagina`, `mlt-dos-paneles` y `mlt-rejilla`, y que `ref` y `texto-enlazado` viven en `features/referencia`, no en
+> `shared/common`.
 
 ### Qué hay que hacer
 
@@ -118,6 +143,10 @@ vistas).
 - [ ] Implementada
 
 Carpeta de tareas: `tareas_fase2/`
+
+> La rueda de progreso y la barra total **ya las hace la Fase 1** (`mlt-progreso-rueda`, `mlt-progreso-barra`); aquí queda solo
+> `mlt-progreso-grupo` y «Exportar spec.json». Los nombres de feature `referencia`, `diagrama-entidad` y `diagrama-pantalla` ya están
+> decididos. Ver las reglas para todas las fases al principio.
 
 ### Qué hay que hacer
 
