@@ -130,22 +130,22 @@ Valen para todas las tareas.
 export type Tono = 'neutro' | 'acento' | 'peligro' | 'exito' | 'aviso' | 'oscuro';
 ```
 
-- [ ] 01 · diagrama-layout (parte pura, con tests) → 01-diagrama-layout.md · depende de: — · grupo: A
-- [ ] 03 · dialogo → 03-dialogo.md · depende de: — · grupo: A
-- [ ] 04 · vista-partida (layout) y vista-partida-item → 04-vista-partida.md · depende de: — · grupo: A
-- [ ] 05 · tarjeta (ampliada), titulo y texto → 05-tarjeta-titulo-texto.md · depende de: — · grupo: A
-- [ ] 06 · aviso, nota y mensajes → 06-aviso-nota-mensajes.md · depende de: — · grupo: A
-- [ ] 07 · pestanas, tabla y columna → 07-pestanas-tabla.md · depende de: — · grupo: A
-- [ ] 09 · chip, contador y punto → 09-chip-contador-punto.md · depende de: — · grupo: A
-- [ ] 10 · check → 10-check.md · depende de: — · grupo: A
-- [ ] 11 · etiqueta-seccion, fila-dato y llamada → 11-seccion-fila-llamada.md · depende de: — · grupo: A
-- [ ] 12 · progreso barra y rueda (mismo degradado rojo → verde) → 12-progreso.md · depende de: — · grupo: A
-- [ ] 13 · popover → 13-popover.md · depende de: — · grupo: A
-- [ ] 14 · boton-flotante y campo-edicion → 14-boton-flotante-campo.md · depende de: — · grupo: A
-- [ ] 15 · layouts pagina, dos-paneles y rejilla → 15-layouts.md · depende de: — · grupo: A
-- [ ] 02 · diagrama (componente) → 02-diagrama.md · depende de: 01 · grupo: B
-- [ ] 08 · referencia: ref y texto-enlazado → 08-referencia.md · depende de: 09 · grupo: B
-- [ ] 16 · refactor de revision-check y revision-progreso → 16-revision-refactor.md · depende de: 09, 10 · grupo: B
+- [x] 01 · diagrama-layout (parte pura, con tests) → 01-diagrama-layout.md · depende de: — · grupo: A
+- [x] 03 · dialogo → 03-dialogo.md · depende de: — · grupo: A
+- [x] 04 · vista-partida (layout) y vista-partida-item → 04-vista-partida.md · depende de: — · grupo: A
+- [x] 05 · tarjeta (ampliada), titulo y texto → 05-tarjeta-titulo-texto.md · depende de: — · grupo: A
+- [x] 06 · aviso, nota y mensajes → 06-aviso-nota-mensajes.md · depende de: — · grupo: A
+- [x] 07 · pestanas, tabla y columna → 07-pestanas-tabla.md · depende de: — · grupo: A
+- [x] 09 · chip, contador y punto → 09-chip-contador-punto.md · depende de: — · grupo: A
+- [x] 10 · check → 10-check.md · depende de: — · grupo: A
+- [x] 11 · etiqueta-seccion, fila-dato y llamada → 11-seccion-fila-llamada.md · depende de: — · grupo: A
+- [x] 12 · progreso barra y rueda (mismo degradado rojo → verde) → 12-progreso.md · depende de: — · grupo: A
+- [x] 13 · popover → 13-popover.md · depende de: — · grupo: A
+- [x] 14 · boton-flotante y campo-edicion → 14-boton-flotante-campo.md · depende de: — · grupo: A
+- [x] 15 · layouts pagina, dos-paneles y rejilla → 15-layouts.md · depende de: — · grupo: A
+- [x] 02 · diagrama (componente) → 02-diagrama.md · depende de: 01 · grupo: B
+- [x] 08 · referencia: ref y texto-enlazado → 08-referencia.md · depende de: 09 · grupo: B
+- [x] 16 · refactor de revision-check y revision-progreso → 16-revision-refactor.md · depende de: 09, 10 · grupo: B
 
 (La numeración sigue el orden en que se pensaron las tareas, no el de ejecución.)
 
@@ -193,7 +193,75 @@ nuevos son solo los permitidos en las reglas; ningún componente nuevo escribe u
 
 ## Cómo ha quedado
 
-_(lo rellena `do-implementar-fase`)_
+Resultado: 2 vueltas (la 1 con un KO menor de BEM en la tarea 12, arreglado en la 2), `ng build` limpio y `ng test`: 34 ficheros,
+451 tests en verde. Sin navegador (la fase no lo lleva). Rutas bajo `front/src/app/`; `shared/ui/tono.ts` (`Tono`) y
+`shared/ui/progreso-color.ts` (`colorProgreso(valor, total)` → `{trazo, pista}` en `hsl`, de rojo a verde) son compartidos.
+
+**`shared/ui/componentes/`** (todos con `.spec.ts`; sin `.scss` salvo `diagrama` y `dialogo`)
+
+- `diagrama/`: `diagrama-layout.ts` (TS puro: `calcularDiagrama({ids, aristas, medidas, guardadas?, opciones?, medirEtiqueta?})` →
+  `{pos, rutas, huecos, ancho, alto, custom}`, más `calcularProfundidad`, `agruparCapas`, `calcularHuecos`, `colocarCapas`,
+  `relacionCajas`, `elegirRutas`, `repartirPuertos`, `trazarRuta`, `puntoEnRuta`, `posicionEtiquetas`, `calcularResaltado`,
+  `calcularZoom`, `moverCaja`, `normalizarPosiciones`, `direccionAutoScroll`…) y `mlt-diagrama` (`Diagrama`):
+  inputs `nodos` (req.), `aristas`, `vertical`, `longest`, `directional`, `backBelow`, `fitLabels`, `draggable`, `arrows`, `ajustar`,
+  `colGap` 90, `rowGap` 28, `pad`, `roots`, `posicionesGuardadas` (`null`/`{}` = colocación automática), `ask`; outputs
+  `posicionesCambiadas`, `nodoPulsado`, `nodoSobre`; método `resaltar(id|null)` y signal `personalizado`; plantillas
+  `<ng-template #caja let-id>` (obligatoria) y `#etiqueta let-texto` (opcional). Volver a la colocación automática = pasar `{}`.
+- `dialogo/` (`mlt-dialogo`, input `titulo`; `ConfiguracionDialogo`; copia literal de la plantilla de la wiki).
+- `tarjeta/` (`mlt-tarjeta`: `titulo`, `icono`, `plegable`, `plegada` (model), `borde` ninguno|izquierdo|superior, `tono`, `discontinua`,
+  `pulsable`, `ask`; ranuras `[inicio]`, `[acciones]`), `titulo/` (`nivel` 1|2, `titulo`, `icono`, `descripcion`), `texto/` (`destacado`),
+  `nota/`, `aviso/` (`tono`, `role=alert` solo con `peligro`), `mensajes/` (`mensajes: string[]`).
+- `pestanas/` (`mlt-pestanas`: `pestanas` `{id,titulo,contador?}[]`, `activa` model; sobre `mat-tab-nav-bar`), `tabla/` (`Tabla<T>`:
+  `datos`, `conTarjeta`, `pulsable`, `claseFila`, output `filaPulsada`), `columna/` (`campo`, `titulo`, `destacada`, `numerica`,
+  plantilla de celda `contentChild(TemplateRef)`).
+- `chip/` (`mlt-chip`: `tono`, `mono`, `forma`, `tamano`, `invertido`, `tachado`, `iconoFinal`, `titulo`, `enlace`, `pulsable`, `ask`;
+  `<a>`/`<button>`/`<span>`), `contador/` (`valor`, `tono`, `forma`, `invertido`, `titulo`), `punto/`, `check/` (`estado`
+  no|ok|cambio, `titulo`, `deshabilitado`, `automatico`, `ask`; output `alternado: MouseEvent`; `EstadoCheck`),
+  `etiqueta-seccion/` (`tono`, `nota`, `icono`, `como` h3|h4|p), `fila-dato/` (`etiqueta`, `anchoEtiqueta`, `mono`, ranura `[extra]`),
+  `llamada/` (`tono`, `cita`, `prefijo`, `mono`, `discontinua`).
+- `progreso-barra/` (`valor`, `total`, `alto` normal|grande, `titulo`) y `progreso-rueda/` (`valor`, `total`, `tamano`, `titulo`; el centro
+  se puede sustituir proyectando contenido).
+- `popover/` (`mlt-popover`: `ancla` req. `HTMLElement|null`, `posicion` abajo|arriba, `titulo`, `abierto` model; sobre
+  `CdkConnectedOverlay`), `boton-flotante/` (`etiqueta` req., `icono`, `posicion` en-linea|fija, `tamano`, `activo`, `deshabilitado`,
+  `ask`), `campo-edicion/` (`etiqueta` req., `tipo` texto|area, `filas`, `marcador`, `deshabilitado`, `ask`, `valor` model; output
+  `enviar` con Ctrl/Cmd+Enter en área).
+- `vista-partida-item/` (`clave`, `titulo`, `enlace` req.; `sub`, `ask`; ranura `[progreso]`; solo dentro de `mlt-vista-partida`).
+
+**`shared/ui/layout/`** (`.scss` solo posicional): `vista-partida/` (`seleccion`, `ask`), `pagina/` (`ancho` completo|limitado,
+`separacion`), `dos-paneles/` (ranuras `[izquierda]` y `[derecha]`, `separacion`, `ask`), `rejilla/` (`anchoMinimo`, `separacion`).
+
+**`features/referencia/componentes/`**: `mlt-ref` (input `id`; output `pulsada: RefPulsada = {id, elemento, doble}`; es un `mlt-chip`
+con tono: RN acento, VAL peligro, resto neutro; hace `preventDefault`/`stopPropagation`) y `mlt-texto-enlazado` (input `texto`).
+
+**`shared/common/`**: `mlt-revision-check` y `mlt-revision-progreso` refactorizados sobre `mlt-check` y `mlt-contador` con el mismo API
+(la clase `c-revision-progreso` ya no existe: la sustituye `c-contador--exito|neutro`).
+
+**Desvíos respecto a lo planificado (y porqué)**
+
+- **Booleanos como atributo suelto**: `Tabla`/`Columna` usan `booleanAttribute`; `Chip`, `Tarjeta` y el resto **no**, así que hay que
+  escribir `[mono]="true"`, `[pulsable]="true"`. Inconsistente: candidato a unificar en la Fase 2 (tarea propia sobre `shared/ui`).
+- `Tabla` es genérica (`Tabla<T>`) para tipar `filaPulsada`/`claseFila` sin importar modelos. `mlt-columna` usa `numerica` (la wiki dice `numerico`).
+- `diagrama-layout.ts`: `posicionEtiquetas` devuelve además `lateral`; el −3 px de las multiplicidades se aplica siempre (como el
+  prototipo); el muestreo de curvas (24 tramos) difiere ligeramente del cálculo con cuerdas de 1 px del prototipo.
+- `mlt-diagrama`: etiquetas invisibles de medida con `fitLabels`/`vertical`; el contenedor queda oculto hasta la primera medición; su
+  `.scss` incluye `stroke/fill: currentColor` en rutas y flechas (si no, no se verían). El resaltado solo pone clases: se ve en la Fase 5.
+- `mlt-progreso-rueda`: el centro es un `<span>` junto al `<svg>`, no un `<text>` (para poder proyectarlo); la Fase 5 lo superpone con
+  CSS. Los tamaños (76 px / 10-14 px) no están: solo `--grande`. Los colores `hsl` van en línea (`[style.*]`, `[attr.stroke]`).
+- Layouts: sus `.scss` usan `:host` (encapsulación emulada) en vez de `.l-*`; los anchos (`--pagina-ancho-maximo` 1100 px, anchos
+  de la rejilla 180/260/360 px) los fijó el implementador porque la tarea no daba cifras: revisar en la Fase 5. `vista-partida` apila a
+  900 px literales (un `@media` no admite `var()`), distinto de los breakpoints de `u.$breakpoints`.
+- `chip`, `etiqueta-seccion` y `llamada` sacan su contenido con `ngTemplateOutlet` (un `<ng-content>` repetido en ramas `@if` solo
+  recibe contenido en la última). `etiqueta-seccion` importa `MatIcon`.
+- `texto-enlazado` usa `@if/@else if` y no `@switch`.
+- `mlt-revision-check` lleva `c-revision-check` en el host; `alternar` recibe `MouseEvent`.
+
+**Cosas a corregir fuera de esta fase**
+
+- `front/src/styles/s02_vendor/material/_dialog.scss` usa `--mlt-sys-border-radius-6` y la plantilla de la wiki `border-radius-4`: decidir cuál vale
+  (no se tocó).
+- `Punto` es a la vez la clase de `mlt-punto` y una interfaz de `diagrama-layout.ts`: alias si se importan juntas.
+- `tabla.html` usa `*ngTemplateOutlet` y los demás `[ngTemplateOutlet]` (solo estilo).
+- La Fase 5 decide si deja `fill/stroke: currentColor` en `diagrama.scss` y cómo pasa los `hsl` de progreso al sistema de diseño.
 
 ## Qué documentar en la wiki
 
@@ -249,4 +317,13 @@ resaltado, arrastre, posiciones) y cómo se prueba la parte pura. Decidir en la 
 **No hay que cambiar**: `agents_wiki/front/dialogo/` (el marco se copia tal cual de su plantilla) ni `sistema-diseno/` (esta fase
 no toca estilos; el `diagrama.scss` estructural no introduce tokens de sistema nuevos).
 
-_(lo que quede por añadir tras implementar lo rellena `do-implementar-fase`)_
+Añadido tras implementar:
+
+- **Glosario/arquitectura**: `mlt-columna` usa `numerica` (la wiki dice `numerico` en el ejemplo de `mlt-tabla`); `mlt-tabla` es genérica
+  (`Tabla<T>`). Los booleanos de los componentes genéricos se pasan con corchetes (`[pulsable]="true"`) salvo en `mlt-tabla`/`mlt-columna`
+  (o unificarlo antes de documentar).
+- **`mlt-revision-progreso`** ya no pinta `c-revision-progreso`: pinta un `mlt-contador`.
+- **`diagrama`**: documentar el `ng-content`/`ngTemplateOutlet` y las etiquetas de medida; el resaltado solo pone clases (estilo en la Fase 5); cómo
+  se simulan `offsetWidth/offsetHeight` en jsdom para probarlo.
+- **Layouts**: `.scss` con `:host` por la encapsulación emulada, y el `@media` con valor literal.
+- **`_dialog.scss`** vs. plantilla de la wiki (`border-radius-6` / `border-radius-4`): corregir uno de los dos.

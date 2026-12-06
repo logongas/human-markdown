@@ -45,7 +45,7 @@ Valen para planificar e implementar cualquier fase, y mandan sobre lo que diga u
 ## Resumen
 
 - [x] Fase 0 · Marco (hecha)
-- [ ] Fase 1 · Componentes de `shared`
+- [x] Fase 1 · Componentes de `shared`
 - [ ] Fase 2 · Componentes de cada feature
 - [ ] Fase 3 · Páginas
 - [ ] Fase 4 · Diálogos
@@ -76,7 +76,7 @@ redirect a `progreso`. Los datos salen de `front/public/api/spec.json`.
 ## Fase 1 · Componentes de `shared`
 
 - [x] Planificada
-- [ ] Implementada
+- [x] Implementada
 
 Carpeta de tareas: `tareas_fase1/`
 
