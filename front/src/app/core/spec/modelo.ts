@@ -425,7 +425,8 @@ export class Especificacion {
   /** «Pulsa Transferir -> P-04» ocurre en la pantalla anterior y lleva a P-04; «Ve la cuenta nueva -> P-02» ya ocurre en P-02. */
   pantallaDelPaso(c: CasoUso, i: number): string {
     let s = c.pantallas[0];
-    for (let k = 0; k < i; k++) if (c.pasos[k].screen) s = c.pasos[k].screen!;
+    i = Math.max(0, i);
+    for (let k = 0; k < Math.min(i, c.pasos.length); k++) if (c.pasos[k].screen) s = c.pasos[k].screen!;
     const p = c.pasos[i];
     return p?.screen && !ACCION_PANTALLA.test(p.text) ? p.screen : s;
   }

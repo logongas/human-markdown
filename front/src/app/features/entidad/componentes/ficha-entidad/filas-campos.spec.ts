@@ -53,7 +53,7 @@ function crear(): Especificacion {
 describe('filasDeCampos', () => {
   const m = crear();
   const cuenta = m.entidad('Cuenta')!;
-  const filas = filasDeCampos(m, cuenta, false);
+  const filas = filasDeCampos(m, cuenta, null);
   const fila = (nombre: string) => filas.find((f) => f.nombre === nombre)!;
 
   it('primero los campos y después las relaciones, una fila por cada uno', () => {
@@ -94,7 +94,7 @@ describe('filasDeCampos', () => {
 
   it('un enum que no es el estado no enlaza', () => {
     const sinEstados = new Especificacion({ ...m.json, estados: [] });
-    const f = filasDeCampos(sinEstados, sinEstados.entidad('Cuenta')!, false).find((x) => x.nombre === 'estado')!;
+    const f = filasDeCampos(sinEstados, sinEstados.entidad('Cuenta')!, null).find((x) => x.nombre === 'estado')!;
     expect(f.tipoEnlace).toBeUndefined();
     expect(f.notas).toBe('');
   });
@@ -128,19 +128,27 @@ describe('filasDeCampos', () => {
       expect(fila('titular').tipoEnlace).toEqual(['/entidades', 'Titular']);
     });
 
-    it('con enDiagrama enlaza al diagrama de entidades del destino', () => {
-      const enDiagrama = filasDeCampos(m, cuenta, true);
-      expect(enDiagrama.find((f) => f.nombre === 'titular')!.tipoEnlace).toEqual(['/diagramas-entidades', 'Titular']);
-      expect(enDiagrama.find((f) => f.nombre === 'movimientos')!.tipoEnlace).toEqual(['/diagramas-entidades', 'Movimiento']);
+    it('con diagrama enlaza al diagrama con el destino como parámetro', () => {
+      const conDiagrama = filasDeCampos(m, cuenta, 'Cuentas');
+      const titular = conDiagrama.find((f) => f.nombre === 'titular')!;
+      const movimientos = conDiagrama.find((f) => f.nombre === 'movimientos')!;
+      expect(titular.tipoEnlace).toEqual(['/diagramas-entidades', 'Cuentas']);
+      expect(titular.tipoParametros).toEqual({ entidad: 'Titular' });
+      expect(movimientos.tipoEnlace).toEqual(['/diagramas-entidades', 'Cuentas']);
+      expect(movimientos.tipoParametros).toEqual({ entidad: 'Movimiento' });
     });
 
-    it('enDiagrama no cambia el enlace del campo de estado', () => {
-      expect(filasDeCampos(m, cuenta, true).find((f) => f.nombre === 'estado')!.tipoEnlace).toEqual(['/estados', 'Cuenta']);
+    it('sin diagrama la relación no lleva parámetros', () => {
+      expect(fila('titular').tipoParametros).toBeUndefined();
+    });
+
+    it('diagrama no cambia el enlace del campo de estado', () => {
+      expect(filasDeCampos(m, cuenta, 'Cuentas').find((f) => f.nombre === 'estado')!.tipoEnlace).toEqual(['/estados', 'Cuenta']);
     });
   });
 
   it('una entidad sin relaciones solo tiene campos', () => {
-    const filasTitular = filasDeCampos(m, m.entidad('Titular')!, false);
+    const filasTitular = filasDeCampos(m, m.entidad('Titular')!, null);
     expect(filasTitular.map((f) => f.nombre)).toEqual(['nombre']);
   });
 });

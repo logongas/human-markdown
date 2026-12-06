@@ -5,7 +5,7 @@ import { rutaDeReferencia } from '../../../../core/spec/enlaces';
 import { NOMBRES_TIPO, tipoRef } from '../../../../core/spec/referencias';
 import { Chip } from '../../../../shared/ui/componentes/chip/chip';
 import { Popover } from '../../../../shared/ui/componentes/popover/popover';
-import { Tono } from '../../../../shared/ui/tono';
+import { tonoDeTipo } from '../chip-tipo/chip-tipo';
 import { RefPopover } from '../ref-popover/ref-popover';
 
 /** Datos de una referencia pulsada: su id, el elemento pulsado y si fue un doble clic. */
@@ -34,16 +34,7 @@ export class Ref {
 
   protected readonly tipo = computed(() => tipoRef(this.id()));
   protected readonly nombreTipo = computed(() => NOMBRES_TIPO[this.tipo()] ?? this.tipo());
-  protected readonly tono = computed<Tono>(() => {
-    switch (this.tipo()) {
-      case 'RN':
-        return 'acento';
-      case 'VAL':
-        return 'peligro';
-      default:
-        return 'neutro';
-    }
-  });
+  protected readonly tono = computed(() => tonoDeTipo(this.tipo()));
 
   protected pulsar(evento: Event): void {
     evento.preventDefault();

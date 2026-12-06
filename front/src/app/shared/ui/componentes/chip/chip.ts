@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { booleanAttribute, Component, computed, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
-import { RouterLink } from '@angular/router';
+import { Params, RouterLink } from '@angular/router';
 
 import { Tono } from '../../tono';
 
@@ -23,6 +23,8 @@ export class Chip {
   readonly iconoFinal = input<string>();
   readonly titulo = input<string>();
   readonly enlace = input<string | unknown[]>();
+  /** Parámetros de consulta del enlace (`?entidad=Cuenta`); sin `enlace` no se usan. */
+  readonly parametros = input<Params>();
   readonly pulsable = input(false, { transform: booleanAttribute });
   readonly ask = input<string>();
 

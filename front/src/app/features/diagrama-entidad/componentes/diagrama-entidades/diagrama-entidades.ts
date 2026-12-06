@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, output, viewChild } from '@angular/core';
 
+import { clavePosicionesDiagrama } from '../../../../core/vista/claves-posiciones';
 import { PosicionesService } from '../../../../core/vista/posiciones.service';
 import { DiagramaVista } from '../../../../core/spec/modelo';
 import { SpecService } from '../../../../core/spec/spec.service';
@@ -25,9 +26,7 @@ export class DiagramaEntidades {
 
   private readonly lienzo = viewChild.required(Diagrama);
 
-  protected readonly clave = computed(() =>
-    this.diagrama().completo ? 'diagramas-entidades' : 'diagramas-entidades/' + this.diagrama().nombre,
-  );
+  protected readonly clave = computed(() => clavePosicionesDiagrama('entidades', this.diagrama()));
   protected readonly nodos = computed(() => this.diagrama().items.map((id) => ({ id })));
   protected readonly aristas = computed(() =>
     aristasDeEntidades(this.spec.m.entidades, this.diagrama().items),

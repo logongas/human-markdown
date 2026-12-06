@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 
+import { clavePosicionesEstados } from '../../../../core/vista/claves-posiciones';
 import { PosicionesService } from '../../../../core/vista/posiciones.service';
 import { rutaDeEntidad } from '../../../../core/spec/enlaces';
 import { SpecService } from '../../../../core/spec/spec.service';
@@ -32,7 +33,7 @@ export class DiagramaEstados {
   protected readonly partirEtiqueta = partirEtiqueta;
   protected readonly rutaDeEntidad = rutaDeEntidad;
 
-  protected readonly clave = computed(() => 'estados/' + this.entidad());
+  protected readonly clave = computed(() => clavePosicionesEstados(this.entidad()));
   protected readonly estados = computed(() => this.spec.m.estados.find((x) => x.entidad === this.entidad()));
   protected readonly grafo = computed(() => {
     const st = this.estados();

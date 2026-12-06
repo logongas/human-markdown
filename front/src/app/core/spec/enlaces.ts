@@ -1,3 +1,5 @@
+import type { Params } from '@angular/router';
+
 import type { IdVista } from '../revision/claves-vista';
 import { REGLA_TIPOS, tipoRef } from './referencias';
 
@@ -22,9 +24,15 @@ export const rutaDePantalla = (id: string): string[] => ['/pantallas', id];
 export const rutaDeCaso = (id: string, pestana?: 'flujo' | 'escenarios'): string[] =>
   pestana === 'escenarios' ? ['/casos', id, 'escenarios'] : ['/casos', id];
 
-/** Un diagrama: `/diagramas-entidades` o `/diagramas-pantallas`, con el nombre o el id del elemento. */
-export const rutaDeDiagrama = (tipo: 'entidades' | 'pantallas', segmento?: string): string[] =>
-  segmento ? [`/diagramas-${tipo}`, segmento] : [`/diagramas-${tipo}`];
+export type TipoDiagrama = 'entidades' | 'pantallas';
+
+/** Un diagrama: `/diagramas-entidades` o `/diagramas-pantallas`, con el nombre del diagrama (no el de un elemento). */
+export const rutaDeDiagrama = (tipo: TipoDiagrama, diagrama?: string): string[] =>
+  diagrama ? [`/diagramas-${tipo}`, diagrama] : [`/diagramas-${tipo}`];
+
+/** Parámetros de consulta que abren el detalle de un elemento en un diagrama: `{ entidad }` o `{ pantalla }`. */
+export const parametrosDeDetalle = (tipo: TipoDiagrama, elemento: string): Params =>
+  tipo === 'entidades' ? { entidad: elemento } : { pantalla: elemento };
 
 /** Ruta de una vista del menú por su `IdVista`. */
 export const rutaDeVista = (vista: IdVista): string[] => ['/', vista];

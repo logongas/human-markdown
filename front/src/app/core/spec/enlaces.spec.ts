@@ -6,6 +6,7 @@ import {
   rutaDeEstados,
   rutaDePantalla,
   rutaDeReferencia,
+  parametrosDeDetalle,
   rutaDeVista,
 } from './enlaces';
 
@@ -67,6 +68,16 @@ describe('rutaDeDiagrama', () => {
 
   it('un segmento vacío se trata como si no hubiera', () => {
     expect(rutaDeDiagrama('entidades', '')).toEqual(['/diagramas-entidades']);
+  });
+});
+
+describe('parametrosDeDetalle', () => {
+  it('en un diagrama de entidades el parámetro es «entidad»', () => {
+    expect(parametrosDeDetalle('entidades', 'Cuenta')).toEqual({ entidad: 'Cuenta' });
+  });
+
+  it('en un diagrama de pantallas el parámetro es «pantalla»', () => {
+    expect(parametrosDeDetalle('pantallas', 'P-03')).toEqual({ pantalla: 'P-03' });
   });
 });
 

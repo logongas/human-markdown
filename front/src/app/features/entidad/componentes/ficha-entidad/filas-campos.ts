@@ -1,6 +1,8 @@
+import type { Params } from '@angular/router';
+
 import { Entidad, Especificacion } from '../../../../core/spec/modelo';
 import { plural } from '../../../../core/spec/referencias';
-import { rutaDeDiagrama, rutaDeEntidad, rutaDeEstados } from '../../../../core/spec/enlaces';
+import { parametrosDeDetalle, rutaDeDiagrama, rutaDeEntidad, rutaDeEstados } from '../../../../core/spec/enlaces';
 
 /** Una fila de la tabla de campos de una entidad: un campo o una relación pintada como campo. */
 export interface FilaCampo {
@@ -12,6 +14,8 @@ export interface FilaCampo {
   mods: string;
   /** Ruta si el tipo es un enlace (campo de estado a su diagrama; relación a la entidad destino). */
   tipoEnlace?: string[];
+  /** Parámetros de consulta del enlace del tipo (`?entidad=Titular` al abrir el detalle dentro de un diagrama). */
+  tipoParametros?: Params;
   /** Lo que se escribe en el chip del tipo cuando enlaza: «Enumerado EstadoCuenta», «Lista de Movimientos» o la entidad destino. */
   tipoTexto?: string;
   /** Notas del campo (con referencias enlazables) o, en el campo de estado, los valores del enum. */
@@ -29,8 +33,8 @@ function modsDeRelacion(card: string): string {
   return card.replace('..N', ' o más').replace('..', ' a ');
 }
 
-/** Filas de la tabla de una entidad: primero sus campos y después sus relaciones como campos. */
-export function filasDeCampos(m: Especificacion, e: Entidad, enDiagrama: boolean): FilaCampo[] {
+/** Filas de la tabla de una entidad: primero sus campos y después sus relaciones como campos; con `diagrama` las relaciones enlazan al detalle dentro de ese diagrama. */
+export function filasDeCampos(m: Especificacion, e: Entidad, diagrama: string | null): FilaCampo[] {
   const campoEstado = m.campoDeEstado(e.nombre);
 
   const campos = e.campos.map<FilaCampo>((c) => {
@@ -62,7 +66,8 @@ export function filasDeCampos(m: Especificacion, e: Entidad, enDiagrama: boolean
       nombre: minuscula(nombre),
       tipo: tipoTexto,
       mods: modsDeRelacion(r.card),
-      tipoEnlace: enDiagrama ? rutaDeDiagrama('entidades', r.destino) : rutaDeEntidad(r.destino),
+      tipoEnlace: diagrama !== null ? rutaDeDiagrama('entidades', diagrama) : rutaDeEntidad(r.destino),
+      ...(diagrama !== null ? { tipoParametros: parametrosDeDetalle('entidades', r.destino) } : {}),
       tipoTexto,
       notas: '',
       reglasExtra: [],

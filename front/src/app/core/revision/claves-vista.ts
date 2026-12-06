@@ -18,6 +18,12 @@ export type IdVista =
 export const claveDiagrama = (tipo: 'entidades' | 'pantallas', d: { nombre: string; completo?: boolean }) =>
   d.completo ? `diagrama:${tipo}` : `diagrama:${tipo}/${d.nombre}`;
 
+/** Claves que cuentan en el progreso de un diagrama de la lista: la del propio diagrama y la de cada elemento que enseña (`entidad:<nombre>` o el id de la pantalla). */
+export const clavesDeDiagrama = (
+  tipo: 'entidades' | 'pantallas',
+  d: { nombre: string; completo?: boolean; items: readonly string[] },
+): string[] => [claveDiagrama(tipo, d), ...d.items.map((n) => (tipo === 'entidades' ? `entidad:${n}` : n))];
+
 /** Lo que se revisa en cada vista (con lo que tiene dentro). */
 export function clavesDeVista(m: Especificacion): Partial<Record<IdVista, string[]>> {
   return {

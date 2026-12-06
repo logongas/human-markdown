@@ -42,13 +42,13 @@ export class FichaEntidad {
   private readonly spec = inject(SpecService);
 
   readonly entidad = input.required<Entidad>();
-  /** Las relaciones enlazan a `/diagramas-entidades/<destino>` en vez de a `/entidades/<destino>`. */
-  readonly enDiagrama = input(false);
+  /** Nombre del diagrama desde el que se abre la ficha; `null` si no se abre desde un diagrama. */
+  readonly diagrama = input<string | null>(null);
 
   protected readonly ask = computed(() => `entidad ${this.entidad().nombre}`);
   protected readonly askAcciones = computed(() => `acciones de ${this.entidad().nombre}`);
   protected readonly claveRevision = computed(() => `entidad:${this.entidad().nombre}`);
-  protected readonly filas = computed(() => filasDeCampos(this.spec.m, this.entidad(), this.enDiagrama()));
+  protected readonly filas = computed(() => filasDeCampos(this.spec.m, this.entidad(), this.diagrama()));
   protected readonly basicas = computed(() =>
     this.spec.m.operacionesDe(this.entidad().nombre).filter((o) => CRUD.includes(o.nombre)),
   );

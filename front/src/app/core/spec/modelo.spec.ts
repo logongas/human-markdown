@@ -246,6 +246,31 @@ describe('Especificacion · pantallaDelPaso y pantallas', () => {
     expect(m.pantallaDelPaso(cu01, cu01.pasos.length)).toBe('P-02');
   });
 
+  it('un índice por encima de pasos.length no lanza y devuelve la pantalla vigente', () => {
+    expect(() => m.pantallaDelPaso(cu01, cu01.pasos.length + 4)).not.toThrow();
+    expect(m.pantallaDelPaso(cu01, cu01.pasos.length + 4)).toBe('P-02');
+    expect(m.pantallaDelPaso(cu01, 99)).toBe(m.pantallaDelPaso(cu01, cu01.pasos.length));
+  });
+
+  it('un índice negativo no lanza y devuelve la pantalla inicial del caso', () => {
+    expect(() => m.pantallaDelPaso(cu01, -1)).not.toThrow();
+    expect(m.pantallaDelPaso(cu01, -1)).toBe('P-01');
+    expect(m.pantallaDelPaso(cu01, -5)).toBe('P-01');
+  });
+
+  it('un caso sin pasos devuelve su primera pantalla con cualquier índice', () => {
+    const vacio = m.caso('CU-03')!;
+    expect(vacio.pasos).toHaveLength(0);
+    for (const i of [-1, 0, 1, 7]) expect(m.pantallaDelPaso(vacio, i), String(i)).toBe('P-01');
+  });
+
+  it('los índices válidos siguen igual que antes', () => {
+    expect([0, 1, 2].map((i) => m.pantallaDelPaso(cu01, i))).toEqual(['P-01', 'P-02', 'P-02']);
+    const cu02 = m.caso('CU-02')!;
+    expect(m.pantallaDelPaso(cu02, 0)).toBe('P-01');
+    expect(m.pantallaDelPaso(cu02, 1)).toBe('P-01');
+  });
+
   it('los verbos «toca» y «selecciona» también son acción de pantalla', () => {
     const v = crear((j) => {
       j.casosUso[1].pasos = [

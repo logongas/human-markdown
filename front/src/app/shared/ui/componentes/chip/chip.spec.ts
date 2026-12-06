@@ -67,6 +67,41 @@ describe('Chip', () => {
     expect(el.querySelector('button')).toBeNull();
   });
 
+  it('con parametros el href lleva el queryParam', async () => {
+    const fixture = await crear({ enlace: ['/diagramas-entidades', 'Núcleo'], parametros: { entidad: 'Cuenta' } });
+    const a = (fixture.nativeElement as HTMLElement).querySelector('a.c-chip')!;
+    expect(a.getAttribute('href')).toBe('/diagramas-entidades/N%C3%BAcleo?entidad=Cuenta');
+  });
+
+  it('con varios parametros los une con &', async () => {
+    const fixture = await crear({ enlace: '/x', parametros: { a: '1', b: '2' } });
+    expect((fixture.nativeElement as HTMLElement).querySelector('a.c-chip')!.getAttribute('href')).toBe('/x?a=1&b=2');
+  });
+
+  it('sin parametros el href no lleva «?»', async () => {
+    const fixture = await crear({ enlace: ['/entidades', 'Cuenta'] });
+    expect((fixture.nativeElement as HTMLElement).querySelector('a.c-chip')!.getAttribute('href')).not.toContain('?');
+  });
+
+  it('con parametros vacíos el href tampoco lleva «?»', async () => {
+    const fixture = await crear({ enlace: '/x', parametros: {} });
+    expect((fixture.nativeElement as HTMLElement).querySelector('a.c-chip')!.getAttribute('href')).toBe('/x');
+  });
+
+  it('parametros sin enlace no pinta a (sigue siendo un span)', async () => {
+    const fixture = await crear({ parametros: { entidad: 'Cuenta' } });
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('a')).toBeNull();
+    expect(el.querySelector('span.c-chip')).not.toBeNull();
+  });
+
+  it('parametros con pulsable y sin enlace sigue siendo un button', async () => {
+    const fixture = await crear({ pulsable: true, parametros: { entidad: 'Cuenta' } });
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('a')).toBeNull();
+    expect(el.querySelector('button.c-chip')).not.toBeNull();
+  });
+
   it('el enlace tiene prioridad sobre pulsable', async () => {
     const fixture = await crear({ enlace: ['/entidades', 'movimiento'], pulsable: true });
     const el: HTMLElement = fixture.nativeElement;

@@ -151,9 +151,9 @@ describe('FichaEntidad', () => {
     expect(relacion.querySelector('mlt-nota')!.textContent!.trim()).toBe('obligatorio');
   });
 
-  it('enDiagrama hace que las relaciones enlacen a /diagramas-entidades/<destino>', async () => {
-    const fixture = await crear('Cuenta', { enDiagrama: true });
-    expect(filas(fixture)[3].querySelector('a')!.getAttribute('href')).toBe('/diagramas-entidades/Movimiento');
+  it('diagrama hace que las relaciones enlacen a /diagramas-entidades/<diagrama>?entidad=<destino>', async () => {
+    const fixture = await crear('Cuenta', { diagrama: 'Cuentas' });
+    expect(filas(fixture)[3].querySelector('a')!.getAttribute('href')).toBe('/diagramas-entidades/Cuentas?entidad=Movimiento');
     expect(filas(fixture)[1].querySelector('a')!.getAttribute('href')).toBe('/estados/Cuenta');
   });
 

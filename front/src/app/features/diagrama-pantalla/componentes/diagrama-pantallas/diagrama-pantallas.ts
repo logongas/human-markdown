@@ -2,6 +2,7 @@ import { Component, computed, inject, input, output, viewChild } from '@angular/
 
 import { DiagramaVista } from '../../../../core/spec/modelo';
 import { SpecService } from '../../../../core/spec/spec.service';
+import { clavePosicionesDiagrama } from '../../../../core/vista/claves-posiciones';
 import { PosicionesService } from '../../../../core/vista/posiciones.service';
 import { Aviso } from '../../../../shared/ui/componentes/aviso/aviso';
 import { Diagrama } from '../../../../shared/ui/componentes/diagrama/diagrama';
@@ -24,9 +25,7 @@ export class DiagramaPantallas {
 
   private readonly lienzo = viewChild.required(Diagrama);
 
-  protected readonly clave = computed(() =>
-    this.diagrama().completo ? 'diagramas-pantallas' : 'diagramas-pantallas/' + this.diagrama().nombre,
-  );
+  protected readonly clave = computed(() => clavePosicionesDiagrama('pantallas', this.diagrama()));
   protected readonly nodos = computed(() => this.diagrama().items.map((id) => ({ id })));
   protected readonly aristas = computed(() =>
     aristasDePantallas(this.spec.m.pantallas, this.diagrama().items),
